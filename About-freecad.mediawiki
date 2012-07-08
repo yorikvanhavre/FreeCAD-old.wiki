@@ -1,4 +1,4 @@
-[[Image:Freecad09.jpg|200px|thumb|left|the FreeCAD interface]] 
+[[media/Freecad09.jpg|200px|thumb|left|the FreeCAD interface]] 
 
 '''FreeCAD''' is a general purpose 3D [http://en.wikipedia.org/wiki/CAD '''CAD'''] modeler. The development is completely [http://en.wikipedia.org/wiki/Open_source Open Source] (GPL & LGPL License). FreeCAD is aimed directly at [http://en.wikipedia.org/wiki/Mechanical_engineering mechanical engineering] and [http://en.wikipedia.org/wiki/Product_design product design] but also fits in a wider range of uses around engineering, such as architecture or other engineering specialties.
 
