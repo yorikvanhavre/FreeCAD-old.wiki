@@ -1,4 +1,4 @@
-[[Image:Crystal_Clear_app_terminal.png|right|150]]
+[[media/Crystal_Clear_app_terminal.png|right|150]]
 
 This is the place to come if you want to have a deeper insight into FreeCAD. Here you can learn about customizing FreeCAD for your needs. 
 
