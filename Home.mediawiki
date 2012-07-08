@@ -30,24 +30,24 @@
 
 FreeCAD is based on [http://en.wikipedia.org/wiki/Open_CASCADE OpenCasCade], a powerful geometry kernel, features an [http://en.wikipedia.org/wiki/Open_Inventor Open Inventor]-compliant 3D scene representation model provided by the [http://en.wikipedia.org/wiki/Coin3D Coin 3D] library, and a broad [http://en.wikipedia.org/wiki/Python_(programming_language) Python] API. The interface is built with [http://en.wikipedia.org/wiki/Qt_(framework) Qt]. FreeCAD runs exactly the same way on Windows, Mac OSX and Linux platforms.
 
-[[Image:Right arrow.png]] [[About FreeCAD|Learn more here...]]
+[[media/Right_arrow.png]] [[About FreeCAD|Learn more here...]]
 
 == Key features ==
 
-* [[Image:Feature1.jpg|left]] A complete [http://en.wikipedia.org/wiki/Open_CASCADE Open CASCADE Technology]-based '''geometry kernel''' allowing complex 3D operations on complex shape types, with native support for concepts like brep, nurbs, boolean operations and fillets {{clear}}
-* [[Image:Feature6.jpg|left]] A '''modular architecture''' that allow plugins (modules) to add functionality to the core application. Those extensions can be as complex as whole new applications or as simple as [[Scripting|Python scripts]] or self-recorded [[macros]] {{clear}}
-* [[Image:Feature3.jpg|left]] A full '''parametric model''' allowing any type of parameter-driven custom objects, that can even be [[Scripted objects|fully programmed in Python]]{{clear}}
-* [[Image:Feature4.jpg|left]] Complete access from '''Python''' built-in interpreter, macros or external scripts to almost any part of FreeCAD, being [[Topological data scripting|geometry creation and transformation]], the 2D or 3D representation of that geometry ([[scenegraph]]) or even the [[PyQt|FreeCAD interface]] {{clear}}
-* [[Image:Feature5.jpg|left]] Import/export to '''standard formats''' such as [http://en.wikipedia.org/wiki/ISO_10303 STEP], [http://en.wikipedia.org/wiki/IGES IGES], [http://en.wikipedia.org/wiki/Obj OBJ], [http://en.wikipedia.org/wiki/Dxf DXF], [http://en.wikipedia.org/wiki/Svg SVG], [http://en.wikipedia.org/wiki/STL_(file_format) STL], [http://en.wikipedia.org/wiki/COLLADA DAE], [http://en.wikipedia.org/wiki/Industry_Foundation_Classes IFC] or [http://people.sc.fsu.edu/~jburkardt/data/off/off.html OFF], in addition to FreeCAD's native [[Fcstd file format]].{{clear}}
-* [[Image:Feature7.jpg|left]] A [[Sketcher Workbench|Sketcher]] with constraint-solver, allowing to sketch geometry-constrained 2D shapes. The sketcher currently allows you to build several types of constrained geomerty, and use them as a base to build other objects throughout FreeCAD.{{clear}}
-* [[Image:Feature9.jpg|left]] A [[Robot Workbench|Robot simulation]] module that allows to study robot movements. The robot module already has an extended graphical interface allowing GUI-only workflow.{{clear}}
+* [[media/Feature1.jpg|left]] A complete [http://en.wikipedia.org/wiki/Open_CASCADE Open CASCADE Technology]-based '''geometry kernel''' allowing complex 3D operations on complex shape types, with native support for concepts like brep, nurbs, boolean operations and fillets {{clear}}
+* [[media/Feature6.jpg|left]] A '''modular architecture''' that allow plugins (modules) to add functionality to the core application. Those extensions can be as complex as whole new applications or as simple as [[Scripting|Python scripts]] or self-recorded [[macros]] {{clear}}
+* [[media/Feature3.jpg|left]] A full '''parametric model''' allowing any type of parameter-driven custom objects, that can even be [[Scripted objects|fully programmed in Python]]{{clear}}
+* [[media/Feature4.jpg|left]] Complete access from '''Python''' built-in interpreter, macros or external scripts to almost any part of FreeCAD, being [[Topological data scripting|geometry creation and transformation]], the 2D or 3D representation of that geometry ([[scenegraph]]) or even the [[PyQt|FreeCAD interface]] {{clear}}
+* [[media/Feature5.jpg|left]] Import/export to '''standard formats''' such as [http://en.wikipedia.org/wiki/ISO_10303 STEP], [http://en.wikipedia.org/wiki/IGES IGES], [http://en.wikipedia.org/wiki/Obj OBJ], [http://en.wikipedia.org/wiki/Dxf DXF], [http://en.wikipedia.org/wiki/Svg SVG], [http://en.wikipedia.org/wiki/STL_(file_format) STL], [http://en.wikipedia.org/wiki/COLLADA DAE], [http://en.wikipedia.org/wiki/Industry_Foundation_Classes IFC] or [http://people.sc.fsu.edu/~jburkardt/data/off/off.html OFF], in addition to FreeCAD's native [[Fcstd file format]].{{clear}}
+* [[media/Feature7.jpg|left]] A [[Sketcher Workbench|Sketcher]] with constraint-solver, allowing to sketch geometry-constrained 2D shapes. The sketcher currently allows you to build several types of constrained geomerty, and use them as a base to build other objects throughout FreeCAD.{{clear}}
+* [[media/Feature9.jpg|left]] A [[Robot Workbench|Robot simulation]] module that allows to study robot movements. The robot module already has an extended graphical interface allowing GUI-only workflow.{{clear}}
 
 == In development ==
 
-* [[Image:Feature8.jpg|left]] A [[Drawing Module|Drawing sheets]] module that permit to put 2D views of your 3D models on a sheet. This modules then produces ready-to-export SVG or PDF sheets. The module is still sparse but already features a powerful Python functionality.{{clear}}
-* [[Image:Feature-raytracing.jpg|left]] A [[Raytracing Module|Rendering]] module that can export 3D objects for rendering with external renderers. Currently only supports [http://en.wikipedia.org/wiki/POV-Ray povray], but is expected to be extended to other renderers in the future.{{clear}}
-* [[Image:Feature-arch.jpg|left]] An [[Arch Module|Architecture]] module that allows [http://en.wikipedia.org/wiki/Building_Information_Modeling BIM]-like workflow, with [http://en.wikipedia.org/wiki/Industry_Foundation_Classes IFC] compatibility. The making of the Arch module is heavily discussed by the community [http://sourceforge.net/apps/phpbb/free-cad/viewtopic.php?f=10&t=821 here].{{clear}}
-* [[Image:Feature-assembly.jpg|left]] An [[Assembly project|Assembly]] module that allows to work with multiple shapes, multiple documents, multiple files, multiple relationships...{{clear}}
+* [[media/Feature8.jpg|left]] A [[Drawing Module|Drawing sheets]] module that permit to put 2D views of your 3D models on a sheet. This modules then produces ready-to-export SVG or PDF sheets. The module is still sparse but already features a powerful Python functionality.{{clear}}
+* [[media/Feature-raytracing.jpg|left]] A [[Raytracing Module|Rendering]] module that can export 3D objects for rendering with external renderers. Currently only supports [http://en.wikipedia.org/wiki/POV-Ray povray], but is expected to be extended to other renderers in the future.{{clear}}
+* [[media/Feature-arch.jpg|left]] An [[Arch Module|Architecture]] module that allows [http://en.wikipedia.org/wiki/Building_Information_Modeling BIM]-like workflow, with [http://en.wikipedia.org/wiki/Industry_Foundation_Classes IFC] compatibility. The making of the Arch module is heavily discussed by the community [http://sourceforge.net/apps/phpbb/free-cad/viewtopic.php?f=10&t=821 here].{{clear}}
+* [[media/Feature-assembly.jpg|left]] An [[Assembly project|Assembly]] module that allows to work with multiple shapes, multiple documents, multiple files, multiple relationships...{{clear}}
 
 == Manual ==
 
@@ -56,19 +56,19 @@ The FreeCAD manual is a work-in-progress community effort to provide state-of-th
 {|border="0" width="100%" style="background:transparent;"
 |- 
 | 
-* [[Image:Flag-en.jpg]] [[Online Help Toc|Table of contents]]
-* [[Image:Flag-cn.jpg]] [[Online Help Toc/cn|目录]]
-* [[Image:Flag-de.jpg]] [[Online Help Toc/de|Inhaltsverzeichnis]]
-* [[Image:Flag-es.jpg]] [[Online Help Toc/es|Índice de contenidos]]
+* [[media/Flag-en.jpg]] [[Online Help Toc|Table of contents]]
+* [[media/Flag-cn.jpg]] [[Online Help Toc/cn|目录]]
+* [[media/Flag-de.jpg]] [[Online Help Toc/de|Inhaltsverzeichnis]]
+* [[media/Flag-es.jpg]] [[Online Help Toc/es|Índice de contenidos]]
 ||
-* [[Image:Flag-fr.jpg]] [[Online Help Toc/fr|Table des matières]]
-* [[Image:Flag-it.jpg]] [[Online Help Toc/it|Indice dei contenuti]]
-* [[Image:Flag-jp.jpg]] [[Online Help Toc/jp|目次]]
-* [[Image:Flag-pl.jpg]] [[Online Help Toc/pl|Spis Treści]]
+* [[media/Flag-fr.jpg]] [[Online Help Toc/fr|Table des matières]]
+* [[media/Flag-it.jpg]] [[Online Help Toc/it|Indice dei contenuti]]
+* [[media/Flag-jp.jpg]] [[Online Help Toc/jp|目次]]
+* [[media/Flag-pl.jpg]] [[Online Help Toc/pl|Spis Treści]]
 ||
-* [[Image:Flag-ru.jpg]] [[Online Help Toc/ru|Содержание]]
-* [[Image:Flag-se.jpg]] [[Online Help Toc/se|Innehallsforteckning]]
-* [[Image:Flag-tr.jpg]] [[Online Help Toc/tr|İçindekiler]]
+* [[media/Flag-ru.jpg]] [[Online Help Toc/ru|Содержание]]
+* [[media/Flag-se.jpg]] [[Online Help Toc/se|Innehallsforteckning]]
+* [[media/Flag-tr.jpg]] [[Online Help Toc/tr|İçindekiler]]
 |}
 
 == Get involved ==
@@ -87,7 +87,7 @@ Check the [[Development roadmap]] for news about what is being planned, the [htt
 
 === Follow FreeCAD anywhere! ===
 
-[[Image:Twitter.png|link=http://www.twitter.com/FreeCADNews]] [[Image:Facebook.png|link=http://www.facebook.com/FreeCAD]] [[Image:Youtube.png|link=http://www.youtube.com/user/FreeCADNews]] [[Image:Googleplus.png|24px|link=http://plus.google.com/u/0/107660967460246172334]]
+[[media/Twitter.png|link=http://www.twitter.com/FreeCADNews]] [[media/Facebook.png|link=http://www.facebook.com/FreeCAD]] [[media/Youtube.png|link=http://www.youtube.com/user/FreeCADNews]] [[media/Googleplus.png|24px|link=http://plus.google.com/u/0/107660967460246172334]]
 
 </div>
 
