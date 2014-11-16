@@ -8,6 +8,8 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 ### the Command object
 
+The Command object represents a gcode command. It has two attributes, Name and Parameters.
+
     >>> import Path
     >>> c=Path.Command()
     >>> c
