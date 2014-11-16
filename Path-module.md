@@ -2,6 +2,10 @@
 
 This is a temporary place for the documentation of the path module.
 
+### compiling
+
+Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/tree/path-module
+
 ### the Command object
 
     >>> import Path
