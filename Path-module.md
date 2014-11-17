@@ -35,5 +35,20 @@ The Command object represents a gcode command. It has two attributes, Name and P
     Command G1 ( X:34 Y:1.2 )
     >>> 
 
+### the Path object
 
+The Path object holds a list of commands
 
+    >>> import Path
+    >>> c1=Path.Command("g1",{"x":1,"y":0})
+    >>> c2=Path.Command("g1",{"x":0,"y":2})
+    >>> p=Path.Path([c1,c2])
+    >>> p
+    Path [ size:2 length:3 ]
+    >>> p.Commands
+    [Command G1 [ X:1 Y:0 ], Command G1 [ X:0 Y:2 ]]
+    >>> p.Length
+    3.0
+    >>> p.addCommands(c1)
+    Path [ size:3 length:4 ]
+    >>> 
