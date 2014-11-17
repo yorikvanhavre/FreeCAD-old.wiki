@@ -1,5 +1,3 @@
-# Path workbench: New plan
-
 The robot workbench is thought by Jürgen as unsuited for CNC, basically because the data structure is too heavy for typical CNC paths, that can contains thousands of points. Therefore, we will build a new module, called Path module, that contains tools similar to the Robot module, namely:
 
 ### Command object [Done, some methods missing]
