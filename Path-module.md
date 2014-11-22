@@ -8,7 +8,7 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 ### the Command object
 
-The Command object represents a gcode command. It has two attributes, Name and Parameters.
+The Command object represents a gcode command. It has three attributes: Name, Parameters and Placement, and two methods: toGCode() and setFromGCode()
 
     >>> import Path
     >>> c=Path.Command()
@@ -46,6 +46,7 @@ The Command object represents a gcode command. It has two attributes, Name and P
 
 TODO:
 
+* Clean the attributes before setting from GCode (otherwise short gcode like G1X2 might keep the old Y)
 * Allow to create a command from a placement or from a gcode string
 * Allow to set a parameter directly: mycommand.X = 1
 
