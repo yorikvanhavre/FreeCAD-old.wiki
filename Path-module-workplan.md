@@ -9,7 +9,7 @@ A command object, that define a CNC command, such as G1 (move), and its paramete
     myop = Path.Command("G1",App.Placement())
     myop = Path.Command("G1",App.Vector())
     print myop
-    print myop.Type
+    print myop.Name
     print myop.x
     myop.x = 4
 
