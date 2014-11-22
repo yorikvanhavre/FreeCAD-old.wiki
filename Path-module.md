@@ -1,6 +1,6 @@
 # Path module documentation
 
-This is a temporary place for the documentation of the path module.
+This is a temporary place for the documentation of the path module. See also the [[Path module workplan]]
 
 ### compiling
 
@@ -47,7 +47,7 @@ The Command object represents a gcode command. It has three attributes: Name, Pa
 TODO:
 
 * Clean the attributes before setting from GCode (otherwise short gcode like G1X2 might keep the old Y)
-* Allow to create a command from a placement or from a gcode string
+* Allow to create a command from a placement, a vector or from a gcode string
 * Allow to set a parameter directly: mycommand.X = 1
 
 ### the Path object
