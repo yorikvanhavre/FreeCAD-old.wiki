@@ -33,7 +33,21 @@ The Command object represents a gcode command. It has two attributes, Name and P
     >>> c3=Path.Command("G1",{"X":34,"Y":1.2})
     >>> c3
     Command G1 ( X:34 Y:1.2 )
-    >>> 
+    >>> c3.Placement
+    Placement [Pos=(34,1.2,0), Yaw-Pitch-Roll=(0,0,0)]
+    >>> c3.toGCode()
+    'G1X34Y1.2'
+    >>> c3.setFromGCode("G1X1Y0")
+    >>> c3
+    Command G1 [ X:1 Y:0 ]
+    >>> c3.Placement = App.Placement()
+    >>> c3
+    Command G1 [ X:1 Y:0 ]
+
+TODO:
+
+* Allow to create a command from a placement or from a gcode string
+* Allow to set a parameter directly: mycommand.X = 1
 
 ### the Path object
 
@@ -52,3 +66,24 @@ The Path object holds a list of commands
     >>> p.addCommands(c1)
     Path [ size:3 length:4 ]
     >>> 
+
+TODO:
+
+* get / set from a list of placements
+* get / set from a list of gcode strings
+
+### the Path feature
+
+The Path feature is a FreeCAD document object, that holds a path. Currently not able to represent the path in the 3D view, nor save or restore the path on disk.
+
+    >>> pf = App.ActiveDocument.addObject("Path::Feature","mypath")
+    >>> pf
+    <Document object>
+    >>> pf.Path = p
+    >>> pf.Path
+    Path [ size:2 length:2 ]
+
+TODO:
+
+* make the view provider represent straight (G1) and circular (G2,G3) paths
+* save and restore the path property to .ngc file inside the .fcstd file
