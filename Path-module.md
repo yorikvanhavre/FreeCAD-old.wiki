@@ -21,7 +21,7 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 ### the Command object
 
-The Command object represents a gcode command. It has three attributes: Name, Parameters and Placement, and two methods: toGCode() and setFromGCode()
+The Command object represents a gcode command. It has three attributes: Name, Parameters and Placement, and two methods: toGCode() and setFromGCode(). Internally, it contains only a name and a dictionary of parameters. The rest (placement and gcode) is computed to/from this data.
 
     >>> import Path
     >>> c=Path.Command()
@@ -95,11 +95,12 @@ The Path object holds a list of commands
     3.0
     >>> p.addCommands(c1)
     Path [ size:3 length:4 ]
-    >>> 
+    >>> p.toGCode()
+    'G1X1G1Y2G1X1'
 
 ### the Path feature
 
-The Path feature is a FreeCAD document object, that holds a path. Currently not able to represent the path in the 3D view, nor save or restore the path on disk.
+The Path feature is a FreeCAD document object, that holds a path, and represents it in the 3D view.
 
     >>> pf = App.ActiveDocument.addObject("Path::Feature","mypath")
     >>> pf
@@ -111,4 +112,5 @@ The Path feature is a FreeCAD document object, that holds a path. Currently not 
 TODO:
 
 * make the view provider handle circular (G2,G3) paths
+* Allow to customize colors and handle selection
 * save and restore the path property to .ngc file inside the .fcstd file
