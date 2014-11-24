@@ -52,9 +52,9 @@ examples of gcode commands and parameters:
 |               |like change mode        |                                    |
 |M3,M4          |set rotation speed      |float (S): speed                    |
 
-### Tool object
+### Tool property
 
-A tool object, that stores tool properties. There should be a series of presets that should be stored in text files. Also creatable from python, for example:
+A tool object, that stores tool properties. This object can be added to a list, that will become a property of a cnc project. There should be a series of presets that should be stored in text files. Also creatable from python, for example:
 
     mytool = Path.Tool(preset="mypreset")
     print mytool.Diameter
