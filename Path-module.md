@@ -97,11 +97,6 @@ The Path object holds a list of commands
     Path [ size:3 length:4 ]
     >>> 
 
-TODO:
-
-* get / set from a list of placements
-* get / set from a list of gcode strings
-
 ### the Path feature
 
 The Path feature is a FreeCAD document object, that holds a path. Currently not able to represent the path in the 3D view, nor save or restore the path on disk.
