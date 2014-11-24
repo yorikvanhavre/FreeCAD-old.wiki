@@ -40,15 +40,31 @@ The Command object represents a gcode command. It has three attributes: Name, Pa
     >>> c3.setFromGCode("G1X1Y0")
     >>> c3
     Command G1 [ X:1 Y:0 ]
-    >>> c3.Placement = App.Placement()
-    >>> c3
-    Command G1 [ X:1 Y:0 ]
-
-TODO:
-
-* Clean the attributes before setting from GCode (otherwise short gcode like G1X2 might keep the old Y)
-* Allow to create a command from a placement, a vector or from a gcode string
-* Allow to set a parameter directly: mycommand.X = 1
+    >>> c4 = Path.Command("G1X4Y5")
+    >>> c4
+    Command G1 [ X:4 Y:5 ]
+    >>> p1 = App.Placement()
+    >>> p1.Base = App.Vector(3,2,1)
+    >>> p1
+    Placement [Pos=(3,2,1), Yaw-Pitch-Roll=(0,0,0)]
+    >>> c5=Path.Command("g1",p1)
+    >>> c5
+    Command G1 [ X:3 Y:2 Z:1 ]
+    >>> p2=App.Placement()
+    >>> p2.Base = App.Vector(5,0,0)
+    >>> c5
+    Command G1 [ X:3 Y:2 Z:1 ]
+    >>> c5.Placement=p2
+    >>> c5
+    Command G1 [ X:5 ]
+    >>> c5.x
+    5.0
+    >>> c5.x=10
+    >>> c5
+    Command G1 [ X:10 ]
+    >>> c5.y=2
+    >>> c5
+    Command G1 [ X:10 Y:2 ]
 
 ### the Path object
 
