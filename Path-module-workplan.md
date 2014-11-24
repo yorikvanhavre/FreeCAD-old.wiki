@@ -5,9 +5,11 @@ The robot workbench is thought by Jürgen as unsuited for CNC, basically because
 A command object, that define a CNC command, such as G1 (move), and its parameters (such as X, Y). That object should be able to represent the whole range of CNC commands, and have a variable number of parameters. The possible parameters for each command are well defined ( http://www.linuxcnc.org/docs/html/gcode.html ) so it is possible to build a validation table that would prevent the creation of a command with wrong or insufficient parameters. The command object can be created and manipulated from python, for example:
 
     import Path
-    myop = Path.Command("G1",x=1,y=-5)
-    myop = Path.Command("G1",App.Placement())
-    myop = Path.Command("G1",App.Vector())
+    myop = Path.Command("G1",{"x"=1,"y"=5})
+    myop = Path.Command("G1X1Y5")
+    myop = Path.Command("G1 X1 Y5")
+    myop = Path.Command("G1,X1,Y5")
+    myop = Path.Command("G1",App.Placement(App.Vector(1,5),App.Rotation()))
     print myop
     print myop.Name
     print myop.x
