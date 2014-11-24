@@ -110,5 +110,5 @@ The Path feature is a FreeCAD document object, that holds a path. Currently not 
 
 TODO:
 
-* make the view provider represent straight (G1) and circular (G2,G3) paths
+* make the view provider handle circular (G2,G3) paths
 * save and restore the path property to .ngc file inside the .fcstd file
