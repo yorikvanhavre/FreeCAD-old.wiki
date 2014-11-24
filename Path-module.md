@@ -6,6 +6,19 @@ This is a temporary place for the documentation of the path module. See also the
 
 Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/tree/path-module
 
+### Quickstart
+
+    >>> import Path
+    >>> c1 = Path.Command("g1x1")
+    >>> c2 = Path.Command("g1y4")
+    >>> c3 = Path.Command("g1x2y2")
+    >>> p = Path.Path([c1,c2,c3])
+    >>> o = App.ActiveDocument.addObject("Path::Feature","mypath")
+    >>> o.Path = p
+    >>> print p.toGCode()
+
+![path example](http://yorik.uncreated.net/images/2014/freecad-path1.jpg)
+
 ### the Command object
 
 The Command object represents a gcode command. It has three attributes: Name, Parameters and Placement, and two methods: toGCode() and setFromGCode()
