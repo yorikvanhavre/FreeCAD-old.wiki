@@ -74,15 +74,15 @@ tool properties
 
 Problem: Tools should be stored into text files, similar to Material cards, so they can easily be reused. Some of these cards can be shipped with FreeCAD, others can be added by the user. Alternatively, we could use something like the LinuxCNC tool table, but that is hard to modify/append by the user…
 
-### Path object [Done, some methods missing]
+### Path object [Done]
 
 A path object, that is an ordered sequence of operations, and also holds a tool object. That path object can be created and manipulated from python. The path object could also hold additional parameters if needed. For example:
 
-    mypath = Path.Path([myop1,myop2],tool=mytool)
+    mypath = Path.Path([myop1,myop2])
     print mypath
     print mypath.Commands
-    print mypath.Tool
     mypath.Commands = mypath.Commands.pop()
+    mypath.toGCode()
 
 Since the data stored into a path object can be huge (thousands or even millions of commands), we need to be able to store large amount of data on disk. Therefore, the data should be saved not in xml format but in agnostic gcode format (independent from specific machines), since that format is already optimized for compactness, it is the best format we have. FreeCAD already provides all the necessary tools to do that.
 
