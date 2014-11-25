@@ -114,3 +114,41 @@ TODO:
 * make the view provider handle circular (G2,G3) paths
 * Allow to customize colors and handle selection
 * save and restore the path property to .ngc file inside the .fcstd file
+
+### The Tool and Tooltable objects
+
+The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools.
+
+    >>> import Path
+    >>> t1=Path.Tool()
+    >>> t1
+    Tool Default tool
+    >>> t1.Name = "12.7mm Drill Bit"
+    >>> t1
+    Tool 12.7mm Drill Bit
+    >>> t1.ToolType
+    'Undefined'
+    >>> t1.ToolType = "DrillBit"
+    >>> t1.Diameter= 12.7
+    >>> t1.LengthOffset = 127
+    >>> t1.CuttingEdgeAngle = 59
+    >>> t1.CuttingEdgeHeight = 50.8
+    >>> t2 = Path.Tool("my other tool",tooltype="EndMill",diameter=10)
+    >>> t2
+    Tool my other tool
+    >>> t2.Diameter
+    10.0
+    >>> table = Path.Tooltable()
+    >>> table
+    Tooltable containing 0 tools
+    >>> table.addTools(t1)
+    Tooltable containing 1 tools
+    >>> table.addTools(t2)
+    Tooltable containing 2 tools
+    >>> table.Tools
+    [Tool 12.7mm Drill Bit, Tool my other tool]
+    >>> 
+
+TODO:
+
+* Create a Tooltable property
