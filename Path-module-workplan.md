@@ -24,7 +24,7 @@ We could also have a couple of handy python attributes that create higher-level 
     myop.x (gets the x value directly from the map)
     myop.r (gets the r value directly from the map)
     myop.Placement (a placement is calculated from x,y,z and a,b,c)
-    myop.Point (a 3d vector is calculated from x,y,z)
+    myop.Placement.Base (a 3d vector is calculated from x,y,z)
 
 examples of gcode commands and parameters:
 
