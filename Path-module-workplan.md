@@ -131,3 +131,26 @@ A Path workbench, that contains commands to create all the features above, and t
 ### Simulation tool
 
 Simulation: simulation is a difficult matter, but we might try to set up a system similar to the Robot workbench. I would consider this point as "not guaranteed" though, since it can take more time to build than expected and we might run into hard-to-solve issues.
+
+Note:  "simulation" is one of those words that means different things to different people.  Some possible refinements:
+
+run-time estimation.  Given the described paths and feed rates, approximately how long will the job take to complete?  This will always be an estimate because the control software does all kinds of things to affect acceleration/deceleration and tool changes take time.  An estimate of run time is still useful.  Also useful to break this down to see how much time is spent in feed moves that are removing material and how much is spent in rapid moves getting the tool where it needs to be.  
+
+Simulated part.  move a tool of defined shape along the path. Perform a boolean on a solid representing the initial stock.  What does the finished part look like?  Really useful for detecting bad moves and crashes. 
+
+Rendered part.  What will the finished part really look like?  This is just an improvement to the simulated part.  I've seen software that applies fake woodgrain and species.  Not much different than rendering a designed part. 
+
+Simulated tool.  If a tool has a complex geometry, especially a tool designed to 'undercut' material, it can be useful to overlay the tool on the part to visualize the interaction.  Also useful for catching stupid errors like incorrect scale values or misplaced decimals.
+
+Animated cutting.  A visualization of the cutting process.  Useful but not necessary.  Eyecandy.
+
+
+### Out of scope and future enhancement ideas.
+
+Feeds & Speeds suggestions:  If a part has material data associated with it, it should be possible to pre-populate a machining operation with reasonable feed/speed data. No single algorithm will generate correct values in all cases, but reasonable defaults are better than nothing and also better than re-using the last values entered by the user.
+
+Array of parts:  User describes the geometry and work operations for a single part but wants to cut multiple copies from the same piece of stock.  The system can help the user by selecting the number of copies in X and Y direction.
+
+Automatic nesting:  When cutting multiple parts or multiple copies of the same part, the system should help the user by nesting parts for optimum use of raw material.
+
+Interface and interaction with machine control software:  Actual control of the CNC machine is and always will be out of scope.  Some interaction with the control software is, however, possible with existing interfaces if applications are on the same machine or network accessible.  A button in the GUI that opens LinuxCNC and passes the generated gcode is one example.  Automatic synchronization of tool table data is another.
