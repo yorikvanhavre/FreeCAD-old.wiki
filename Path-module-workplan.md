@@ -116,10 +116,10 @@ A gcode importer, that creates a path feature and fills it with the gcode data. 
 
 Additional python-based path features, based on the path feature. These objects will be fully programmed in python, and will be able to define any kind of path operation on any given type of geometry. I'm thinking of creating these basic types:
 
-Profile: creates a profile contour from a face, with an offset given from the tool
-Pocket: creates a series of pocketing profiles (using something similar to DraftGeomUtils pocket2d() or libArea)
-Drilling: Creates a drilling operation
-Dressup: Creates a modification of another path, such as add a holding tag
+* Profile: creates a profile contour from a face, with an offset given from the tool
+* Pocket: creates a series of pocketing profiles (using something similar to DraftGeomUtils pocket2d() or libArea)
+* Drilling: Creates a drilling operation
+* Dressup: Creates a modification of another path, such as add a holding tag
 Hop: Creates a rapid move from one point to another, raising the tool of a given distance
 
 These would be the basic types, and would also be useful as examples to encourage the community to create more types. They would be made easy to modify and extend (same structure as the Arch workbench, one file for each, that contains the feature, and the FreeCAD command to create them
