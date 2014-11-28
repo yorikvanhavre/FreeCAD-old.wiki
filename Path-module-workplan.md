@@ -72,6 +72,34 @@ tool properties
 * Cutting edge angle (?)
 * Cutting edge height (?)
 
+Comparison between systems ( http://wiki.linuxcnc.org/cgi-bin/wiki.pl?ToolTable )
+
+| FreeCAD                | HeeksCNC            | LinuxCNC                          |
+| ---------------------- | --------------------| ----------------------------------|
+| Name                   | Name                | Remark                            |
+| (managed by tooltable) | Tool number         | Tool number                       |
+| Type                   | Type                |                                   |
+| Material               | Material            |                                   |
+| Diameter               | Diameter            | Diameter                          |
+| Length Offset          | Length Offset       | Z offset                          |
+| Flat radius            | Flat radius         |                                   |
+| Corner radius          | Corner radius       |                                   |
+| Cutting edge angle     | Cutting edge angle  |                                   |
+| Cutting edge height    | Cutting edge height |                                   |
+|                        |                     | Pocket                            |
+|                        |                     | X offset                          |
+|                        |                     | Y offset                          |
+|                        |                     | X offset                          |
+|                        |                     | A offset                          |
+|                        |                     | B offset                          |
+|                        |                     | C offset                          |
+|                        |                     | U offset                          |
+|                        |                     | V offset                          |
+|                        |                     | W offset                          |
+|                        |                     | Front angle                       |
+|                        |                     | Back angle                        |
+|                        |                     | Orientation                       |
+
 Problem: Tools should be stored into text files, similar to Material cards, so they can easily be reused. Some of these cards can be shipped with FreeCAD, others can be added by the user. Alternatively, we could use something like the LinuxCNC tool table, but that is hard to modify/append by the user…
 
 ### Path object [Done]
