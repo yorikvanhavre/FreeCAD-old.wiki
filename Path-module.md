@@ -113,7 +113,6 @@ TODO:
 
 * make the view provider handle circular (G2,G3) paths
 * Allow to customize colors and handle selection
-* save and restore the path property to .ngc file inside the .fcstd file
 
 ### The Tool and Tooltable objects
 
