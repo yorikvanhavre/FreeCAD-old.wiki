@@ -98,6 +98,24 @@ The Path object holds a list of commands
     >>> p.toGCode()
     'G1X1G1Y2G1X1'
 
+    lines = '''
+    G0X-0.5905Y-0.3937S3000M03
+    G0Z0.125
+    G1Z-0.004F3
+    G1X0.9842Y-0.3937F14.17
+    G1X0.9842Y0.433
+    G1X-0.5905Y0.433
+    G1X-0.5905Y-0.3937
+    G0Z0.5
+    '''
+
+    slines = lines.split('\n')
+    p = Path.Path()
+    for line in slines:
+        p.addCommands(Path.Command(line))
+
+o = App.ActiveDocument.addObject("Path::Feature","mypath")
+o.Path = p
 ### the Path feature
 
 The Path feature is a FreeCAD document object, that holds a path, and represents it in the 3D view.
