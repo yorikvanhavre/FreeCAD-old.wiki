@@ -118,7 +118,7 @@ Since the data stored into a path object can be huge (thousands or even millions
 
 A path property, that can be added to a FreeCAD document object, that stores a path. That property will not be directly editable in the FreeCAD GUI at the moment (too complicated)
 
-### Path feature [Done, some features missing]
+### Path feature [Done]
 
 A path FreeCAD document feature, that holds a path. That's all it does. It also provides a python version, that's where the fun will happen (see below). The path feature populates and maintains its path property with the needed sequence of operations.
 
