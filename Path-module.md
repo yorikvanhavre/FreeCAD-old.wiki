@@ -113,6 +113,7 @@ TODO:
 
 * make the view provider handle circular (G2,G3) paths
 * Allow to customize colors and handle selection
+* handle absolute/relative coordinates
 
 ### The Tool and Tooltable objects
 
