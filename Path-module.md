@@ -116,6 +116,13 @@ The Path object holds a list of commands
 
     o = App.ActiveDocument.addObject("Path::Feature","mypath")
     o.Path = p
+
+    # but you can also create a path directly form a piece of gcode. The commands
+    # will be created automatically:
+
+    p = Path.Path()
+    p.setFromGCode(lines)
+
 ### the Path feature
 
 The Path feature is a FreeCAD document object, that holds a path, and represents it in the 3D view.
