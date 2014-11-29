@@ -114,8 +114,8 @@ The Path object holds a list of commands
     for line in slines:
         p.addCommands(Path.Command(line))
 
-o = App.ActiveDocument.addObject("Path::Feature","mypath")
-o.Path = p
+    o = App.ActiveDocument.addObject("Path::Feature","mypath")
+    o.Path = p
 ### the Path feature
 
 The Path feature is a FreeCAD document object, that holds a path, and represents it in the 3D view.
