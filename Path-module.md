@@ -154,7 +154,7 @@ The Tool object contains the definitions of a CNC tool. The Tooltable object con
     Tool 12.7mm Drill Bit
     >>> t1.ToolType
     'Undefined'
-    >>> t1.ToolType = "DrillBit"
+    >>> t1.ToolType = "Drill"
     >>> t1.Diameter= 12.7
     >>> t1.LengthOffset = 127
     >>> t1.CuttingEdgeAngle = 59
@@ -172,7 +172,7 @@ The Tool object contains the definitions of a CNC tool. The Tooltable object con
     >>> table.addTools(t2)
     Tooltable containing 2 tools
     >>> table.Tools
-    [Tool 12.7mm Drill Bit, Tool my other tool]
+    {1: Tool 12.7mm Drill Bit, 2: Tool my other tool}
     >>> 
 
 TODO:
