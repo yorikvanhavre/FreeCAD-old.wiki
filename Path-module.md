@@ -136,7 +136,6 @@ The Path feature is a FreeCAD document object, that holds a path, and represents
 
 TODO:
 
-* make the view provider handle circular (G2,G3) paths
 * Allow to customize colors and handle selection
 * Allow different colors (for feed speed / rapid speed)
 * handle absolute/relative coordinates
