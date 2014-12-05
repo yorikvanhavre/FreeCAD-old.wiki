@@ -17,6 +17,9 @@ A command object, that define a CNC command, such as G1 (move), and its paramete
 
 Problem: some commands might have an infinite number of parameters (for ex. splines). A solution could be to store placements,3d vectors and floats in vectors. 
 
+The interperter in the Path Module is purposely designed to only take in a small subset of the gcode machine language. The 'Gcode' commands that it does accept are meant to be generic and not any particular dialect of industry gcode. They are inspired by functions from Heekscnc such as 'feed', 'rapid', 'arc_cw', 'arc_ccw'. 
+The reason that we chose to use two character gcode commands was to hedge our bets regarding speed issues and the possibility of sending large volumes of motion commands over a network.
+
 But since there can easily be thousands of commands, we need to pack the data in the smallest structure as possible. Since all arguments are floats, I propose to use a map of floats (similar to a python dictionary). This way, the map will contain only the minimum amount of data. It will also make the command very easy to translate to/from actual gcode.
 
 We could also have a couple of handy python attributes that create higher-level data from that data, on-the-fly, for ex:
