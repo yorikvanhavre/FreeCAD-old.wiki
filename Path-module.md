@@ -19,6 +19,20 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 ![path example](http://yorik.uncreated.net/images/2014/freecad-path.jpg)
 
+### FreeCAD GCode
+
+A preliminary concept is important to grasp. Most of the implementation below relies heavily on GCode, both for performance (efficient file saving) and compatibility with standard CNC workflows. However, since the CNC world speaks thousands of GCode dialects, we chose to stick with a very strict interpretation in FreeCAD, which is based on the LinuxCNC master table at http://www.linuxcnc.org/docs/html/gcode.html
+
+This has the following strict implications:
+
+* Only commands starting with G or M are taken into account
+* No repeated parameters after a G command are allowed (for example, G1 X1 Y1 X2 Y2 will not work)
+* Parameters after a G or M command are always sorted by alphabetic order. This means for example that G1 X1 Y1 F300 will be stored as G1 F300 X1 Y1
+* Subroutines are not supported
+* Both G1 and G01 forms are supported
+
+All translations to/from dialects to FreeCAD GCode will be done through pre and post scripts (to be implemented).
+
 ### The Command object
 
 The Command object represents a gcode command. It has three attributes: Name, Parameters and Placement, and two methods: toGCode() and setFromGCode(). Internally, it contains only a name and a dictionary of parameters. The rest (placement and gcode) is computed to/from this data.
@@ -133,10 +147,6 @@ The Path feature is a FreeCAD document object, that holds a path, and represents
     >>> pf.Path = p
     >>> pf.Path
     Path [ size:2 length:2 ]
-
-TODO:
-
-* handle absolute/relative coordinates
 
 ### The Tool and Tooltable objects
 
