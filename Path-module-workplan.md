@@ -125,7 +125,7 @@ A path property, that can be added to a FreeCAD document object, that stores a p
 
 A path FreeCAD document feature, that holds a path. That's all it does. It also provides a python version, that's where the fun will happen (see below). The path feature populates and maintains its path property with the needed sequence of operations.
 
-### Path view provider [Done, some features missing]
+### Path view provider [Done]
 
 A view provider for that path object, that can represent the path in the FreeCAD 3D view. Each segment representing an operation should get a different color. These colors should be settable in the FreeCAD preferences.
 
