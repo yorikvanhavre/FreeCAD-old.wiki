@@ -19,9 +19,9 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 ![path example](http://yorik.uncreated.net/images/2014/freecad-path.jpg)
 
-### FreeCAD GCode
+### FreeCAD Path Visualization
 
-A preliminary concept is important to grasp. Most of the implementation below relies heavily on GCode, both for performance (efficient file saving) and compatibility with standard CNC workflows. However, since the CNC world speaks thousands of GCode dialects, we chose to stick with a very strict interpretation in FreeCAD, which is based on the LinuxCNC master table at http://www.linuxcnc.org/docs/html/gcode.html
+A preliminary concept is important to grasp. Most of the implementation below relies heavily on GCode, both for performance (efficient file saving) and compatibility with standard CNC workflows. However, since the CNC world speaks thousands of GCode dialects, we chose to stick with a very simplified subset of it.
 
 This has the following strict implications:
 
@@ -31,7 +31,7 @@ This has the following strict implications:
 * Subroutines are not supported
 * Both G1 and G01 forms are supported
 
-All translations to/from dialects to FreeCAD GCode will be done through pre and post scripts (to be implemented).
+All translations to/from dialects to FreeCAD GCode will be done through pre and post scripts (to be implemented). That means that if you want to work with a machine that uses a specific LinuxCNC, Fanuc, Mitusubishi, or HAAS controller etc, you will have to write or use a post processor for that particular control.
 
 ### The Command object
 
