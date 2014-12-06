@@ -2,7 +2,7 @@
 
 This is a temporary place for the documentation of the path module. See also the [[Path module workplan]]
 
-### compiling
+### Compiling
 
 Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/tree/path-module
 
@@ -19,7 +19,7 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 ![path example](http://yorik.uncreated.net/images/2014/freecad-path.jpg)
 
-### the Command object
+### The Command object
 
 The Command object represents a gcode command. It has three attributes: Name, Parameters and Placement, and two methods: toGCode() and setFromGCode(). Internally, it contains only a name and a dictionary of parameters. The rest (placement and gcode) is computed to/from this data.
 
@@ -79,7 +79,7 @@ The Command object represents a gcode command. It has three attributes: Name, Pa
     >>> c5
     Command G1 [ X:10 Y:2 ]
 
-### the Path object
+### The Path object
 
 The Path object holds a list of commands
 
@@ -123,7 +123,7 @@ The Path object holds a list of commands
     p = Path.Path()
     p.setFromGCode(lines)
 
-### the Path feature
+### The Path feature
 
 The Path feature is a FreeCAD document object, that holds a path, and represents it in the 3D view.
 
