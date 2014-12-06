@@ -136,7 +136,6 @@ The Path feature is a FreeCAD document object, that holds a path, and represents
 
 TODO:
 
-* Allow different colors (for feed speed / rapid speed)
 * handle absolute/relative coordinates
 
 ### The Tool and Tooltable objects
