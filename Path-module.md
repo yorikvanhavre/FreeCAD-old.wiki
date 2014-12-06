@@ -17,7 +17,7 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
     >>> o.Path = p
     >>> print p.toGCode()
 
-![path example](http://yorik.uncreated.net/images/2014/freecad-path1.jpg)
+![path example](http://yorik.uncreated.net/images/2014/freecad-path.jpg)
 
 ### the Command object
 
@@ -175,3 +175,14 @@ The Tool object contains the definitions of a CNC tool. The Tooltable object con
 TODO:
 
 * Create a Tooltable property
+
+### Importing GCode
+
+If you have a very clean GCode program, that follows more or less strictly the LinuxCNC table at http://www.linuxcnc.org/docs/html/gcode.html (only G or M commands, no relative moves, no multiple X or Y behind a G command), for example the boomerang from http://www.cnccookbook.com/GWESampleFiles.html (shown on the screenshot above), it can already be imported directly into a Path object (later on, that task will be handled by preprocessing scripts, which will allow to support a wider range of GCode dialects):
+
+    import Path
+    f = open("/path/to/boomerangv4.ncc")
+    s = f.read()
+    p = Path.Path(s)
+    o = App.ActiveDocument.addObject("Path::Feature","boomerang")
+    o.Path = p
