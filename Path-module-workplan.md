@@ -29,7 +29,7 @@ We could also have a couple of handy python attributes that create higher-level 
     myop.Placement (a placement is calculated from x,y,z and a,b,c)
     myop.Placement.Base (a 3d vector is calculated from x,y,z)
 
-examples of gcode commands and parameters:
+examples of motion commands and parameters that will be supported:
 
 | Command       | What it does           | Arguments                          |
 | ------------- |------------------------| -----------------------------------|
@@ -48,12 +48,9 @@ examples of gcode commands and parameters:
 |               |                        |different possible parameters. there|
 |               |                        |can be more than one endpoint (G5.2)|
 |               |                        |or more than one vector(G5.1)       |
-|G81,G82        |drill                   |placement (X,Y,Z,A,B,C): endpoint   |
-|               |                        |float (R): rapid move in Z          |
-|               |                        |float (P): dwell time               |
-|G90, G91, etc..|commands with no args,  |no parameters                       |
-|               |like change mode        |                                    |
-|M3,M4          |set rotation speed      |float (S): speed                    |
+|G90, G91       |absolute,relative move  |no parameters                       |
+|               |                        |                                    |
+
 
 ### Tool property [Done, some features missing]
 
