@@ -52,7 +52,9 @@ examples of motion commands and parameters that will be supported:
 |               |                        |                                    |
 
 
-### Tool property [Done]
+### Tool property [Done, some features missing]
+
+* TODO: Implement a property editor
 
 A tool object, that stores tool properties. This object can be added to a list, that will become a property of a cnc project. There should be a series of presets that should be stored in text files. Also creatable from python, for example:
 
@@ -128,7 +130,9 @@ A view provider for that path object, that can represent the path in the FreeCAD
 
 Some operations can probably not (or hardly) be represented in 3D (coolant ops, etc). I propose to concentrate on the basic ones (straight move, rapid move, arc, etc), and just leave space for extension later.
 
-### Part compound feature
+### Part compound feature [Done, some features missing]
+
+* TODO: Implement a task dialog to allow reordering
 
 A CNC job (or path compound) FreeCAD document feature, derived from the path feature above, that allows to store an ordered series of other path features. I thought first of a group, but groups don't allow to change the order of their children, which is important here. The aim of this object is to be exported as gcode. The resulting  path of that object would be the simple addition of the paths of its children.
 
