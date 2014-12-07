@@ -148,6 +148,8 @@ The Path feature is a FreeCAD document object, that holds a path, and represents
     >>> pf.Path
     Path [ size:2 length:2 ]
 
+The Path feature also holds a Placement property. Changing the value of that placement will change the position of the Feature in the 3D view, although the Path information itself won't be modified. The transformation is purely visual.
+
 ### The Tool and Tooltable objects
 
 The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools.
@@ -184,7 +186,7 @@ The Tool object contains the definitions of a CNC tool. The Tooltable object con
 
 ### Importing GCode
 
-If you have a very clean GCode program, that follows more or less strictly the LinuxCNC table at http://www.linuxcnc.org/docs/html/gcode.html (only G or M commands, no relative moves, no multiple X or Y behind a G command), for example the boomerang from http://www.cnccookbook.com/GWESampleFiles.html (shown on the screenshot above), it can already be imported directly into a Path object (later on, that task will be handled by preprocessing scripts, which will allow to support a wider range of GCode dialects):
+If you have a very clean GCode program, that complies to the rules described in the "FreeCAD Path Visualization" section above, for example the boomerang from http://www.cnccookbook.com/GWESampleFiles.html (shown on the screenshot above), it can already be imported directly into a Path object (later on, that task will be handled by preprocessing scripts, which will allow to support a wider range of GCode dialects):
 
     import Path
     f = open("/path/to/boomerangv4.ncc")
@@ -192,3 +194,9 @@ If you have a very clean GCode program, that follows more or less strictly the L
     p = Path.Path(s)
     o = App.ActiveDocument.addObject("Path::Feature","boomerang")
     o.Path = p
+
+### Writing pre-processing scripts
+
+If you have a gcode file written for a particular machine, which doesn't comply to the internal rules used by FreeCAD, described in the "FreeCAD Path Visualization" section above, it might fail to import and/or render properly in the 3D view. To remedy to this, you must use a pre-processing script, which will convert from your machine-specific format to the FreeCAD format.
+
+TO BE CONTINUED
