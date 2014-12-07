@@ -184,6 +184,22 @@ The Tool object contains the definitions of a CNC tool. The Tooltable object con
     {1: Tool 12.7mm Drill Bit, 2: Tool my other tool}
     >>> 
 
+### The Path Compound feature
+
+The aim of this feature is to gather one or more toolpaths and associate it (them) with a tooltable. The Compound feature also behaves like a standard FreeCAD group, so you can add or remove objects to/from it directly from the tree view. However, that way you cannot control the order.
+
+    >>> import Path
+    >>> p1 = Path.Path("G1X1")
+    >>> o1 = App.ActiveDocument.addObject("Path::Feature","path1")
+    >>> o1.Path=p1
+    >>> p2 = Path.Path("G1Y1")
+    >>> o2 = App.ActiveDocument.addObject("Path::Feature","path2")
+    >>> o2.Path=p2
+    >>> o3 = App.ActiveDocument.addObject("Path::FeatureCompound","project")
+    >>> o3.Group=[o1,o2]
+    >>> o3.Tooltable
+    Tooltable containing 0 tools
+
 ### Importing GCode
 
 If you have a very clean GCode program, that complies to the rules described in the "FreeCAD Path Visualization" section above, for example the boomerang from http://www.cnccookbook.com/GWESampleFiles.html (shown on the screenshot above), it can already be imported directly into a Path object (later on, that task will be handled by preprocessing scripts, which will allow to support a wider range of GCode dialects):
