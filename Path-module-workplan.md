@@ -186,3 +186,5 @@ Array of parts:  User describes the geometry and work operations for a single pa
 Automatic nesting:  When cutting multiple parts or multiple copies of the same part, the system should help the user by nesting parts for optimum use of raw material.
 
 Interface and interaction with machine control software:  Actual control of the CNC machine is and always will be out of scope.  Some interaction with the control software is, however, possible with existing interfaces if applications are on the same machine or network accessible.  A button in the GUI that opens LinuxCNC and passes the generated gcode is one example.  Automatic synchronization of tool table data is another.
+
+Allow paths in compound to have unique feed move colors.  With a complex project, it's hard to see which segments and arc belong to each path. A user might wish to set different colors so they can see the difference at a glance.
