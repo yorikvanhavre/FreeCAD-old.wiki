@@ -55,6 +55,7 @@ examples of motion commands and parameters that will be supported:
 ### Tool property [Done, some features missing]
 
 * TODO: Implement a property editor
+* TODO: Allow to import & export tooltables
 
 A tool object, that stores tool properties. This object can be added to a list, that will become a property of a cnc project. There should be a series of presets that should be stored in text files. Also creatable from python, for example:
 
