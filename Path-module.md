@@ -11,7 +11,7 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
     >>> import Path
     >>> c1 = Path.Command("g1x1")
     >>> c2 = Path.Command("g1y4")
-    >>> c3 = Path.Command("g1x2y2")
+    >>> c3 = Path.Command("g1 x2 y2")
     >>> p = Path.Path([c1,c2,c3])
     >>> o = App.ActiveDocument.addObject("Path::Feature","mypath")
     >>> o.Path = p
@@ -21,7 +21,7 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 ### FreeCAD Path Visualization
 
-A preliminary concept is important to grasp. Most of the implementation below relies heavily on motion commands that have the same names as GCode commands, but aren't meant to be close to a particular controller's implementation. We chose names such as 'G0' to represent 'rapid' move or 'G1' to represent 'feed' move for performance (efficient file saving) and human language reasons (and to be compatibility with standard CNC workflows). Since the CNC world speaks thousands of GCode dialects, we chose to stick with a very simplified subset of it.
+A preliminary concept is important to grasp. Most of the implementation below relies heavily on motion commands that have the same names as GCode commands, but aren't meant to be close to a particular controller's implementation. We chose names such as 'G0' to represent 'rapid' move or 'G1' to represent 'feed' move for performance (efficient file saving) and to minimize the work needed to translate to/from other GCode formats. Since the CNC world speaks thousands of GCode dialects, we chose to stick with a very simplified subset of it.
 
 This has the following strict implications:
 
@@ -31,7 +31,7 @@ This has the following strict implications:
 * Subroutines are not supported
 * Both G1 and G01 forms are supported
 
-All translations to/from dialects to FreeCAD GCode will be done through pre and post scripts (to be implemented). That means that if you want to work with a machine that uses a specific LinuxCNC, Fanuc, Mitusubishi, or HAAS controller etc, you will have to write or use a post processor for that particular control.
+All translations to/from dialects to FreeCAD GCode are done through pre and post scripts. That means that if you want to work with a machine that uses a specific LinuxCNC, Fanuc, Mitusubishi, or HAAS controller etc, you will have to use (or write if inexistant) a post processor for that particular control (see the "Importing and exporting GCode" section below).
 
 ### The Command object
 
@@ -200,9 +200,11 @@ The aim of this feature is to gather one or more toolpaths and associate it (the
     >>> o3.Tooltable
     Tooltable containing 0 tools
 
-### Importing GCode
+### Importing and exporting GCode
 
-If you have a very clean GCode program, that complies to the rules described in the "FreeCAD Path Visualization" section above, for example the boomerang from http://www.cnccookbook.com/GWESampleFiles.html (shown on the screenshot above), it can already be imported directly into a Path object (later on, that task will be handled by preprocessing scripts, which will allow to support a wider range of GCode dialects):
+Path information is stored into Path objects using a subset of gcode described in the "Visualizing Path in FreeCAD"section above. This subset can be imported or exported "as is", or converted to/from a particular version of GCode suited for your machine.
+
+If you have a very simple and standard GCode program, that complies to the rules described in the "FreeCAD Path Visualization" section above, for example the boomerang from http://www.cnccookbook.com/GWESampleFiles.html (shown on the screenshot above), it can be imported directly into a Path object, without translation:
 
     import Path
     f = open("/path/to/boomerangv4.ncc")
@@ -211,8 +213,44 @@ If you have a very clean GCode program, that complies to the rules described in 
     o = App.ActiveDocument.addObject("Path::Feature","boomerang")
     o.Path = p
 
-### Writing pre-processing scripts
+In the same manner, oyu can obtain the path information as "agnostic" gcode:
+
+    print o.Path.toGCode()
+
+If you need a different output, though, you will need to convert this agnostic GCode into a format suited for your machine. That is the job of post-processing scripts.
+
+### Using pre- and post-processing scripts
 
 If you have a gcode file written for a particular machine, which doesn't comply to the internal rules used by FreeCAD, described in the "FreeCAD Path Visualization" section above, it might fail to import and/or render properly in the 3D view. To remedy to this, you must use a pre-processing script, which will convert from your machine-specific format to the FreeCAD format.
 
-TO BE CONTINUED
+If you know the name of the pre-processing script to use, you can import your file using it, from the python console like this:
+
+    import Path
+    Path.read("/path/to/myfile.ncc","DocumentName","pre_example")
+
+In the same manner, you can output a path object to GCode, using a post_processor script like this:
+
+    Path.write(myObjectName,"/path/to/outputFile.ncc","post_example")
+
+### Writing processing scripts
+
+Pre- and post-processing scripts are very simple python scripts, that must contain at least one function called parse(), that receives a string as argument, and must return another string. They are placed into the Mod/Path/PathScripts folder, and you can give them any name you like. By convention, to be more easily recognized by users, pre-processing scripts names should start with "pre_", post-processing scripts with "post_" (make sure to use the underscore, not the hyphen, otherwise python cannot import it). This is an example of a very, very simple processor. More complex examples are found in the Mod/Path/PathScripts folder:
+
+    def parse(inputstring):
+        "this function will parse an input gcode string"
+        # the whole gcode program will come in as one string,
+        # for example: "G0 X1 Y1\nG1 X2 Y2"
+        output = ""
+        # we add a comment
+        output += "(This is my first parsed output!)\n"
+        # we split the input string by lines
+        lines = inputstring.split("\n")
+        for line in lines:
+            output += line
+            # we must insert the "end of line character again"
+            output += "\n"
+        output += "(End of program)"
+        return output
+
+Pre- and post-processors work exactly the same way. They just do the contrary: The pre scripts convert from specific GCode to FreeCAD's "agnostic" GCode, while post scripts convert from FreeCAD's "agnostic" GCode to machine-specific GCode.
+
