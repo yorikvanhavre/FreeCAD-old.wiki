@@ -136,11 +136,15 @@ Some operations can probably not (or hardly) be represented in 3D (coolant ops, 
 
 A CNC job (or path compound) FreeCAD document feature, derived from the path feature above, that allows to store an ordered series of other path features. I thought first of a group, but groups don't allow to change the order of their children, which is important here. The aim of this object is to be exported as gcode. The resulting  path of that object would be the simple addition of the paths of its children.
 
-### Gcode exporter
+### Gcode exporter [Done, some features missing]
+
+* TODO: Add a GUI version
 
 A gcode exporter, that would simply take a given list of path features, and translate their operations to gcode. The very simple translation from Path operations to gcode could avoid passing by the Heeks post scripts, but we might try to fit them in somehow.
 
-### Gcode importer
+### Gcode importer [Done, some features missing]
+
+* TODO: Add a GUI version
 
 A gcode importer, that creates a path feature and fills it with the gcode data. The importer will also handle the opening of files containing gcode.
 
