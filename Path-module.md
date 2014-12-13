@@ -202,6 +202,24 @@ The aim of this feature is to gather one or more toolpaths and associate it (the
     >>> o3.Tooltable
     Tooltable containing 0 tools
 
+### The Part Shape feature
+
+This feature is a normal Path object with an additional Shape property. By given that property a Wire shape, its path will be automatically calculated from the shape. Note that in this case the placement is automatically set to the first point of the wire, and the object is therefore not movable anymore. To move it, the shape itself must be moved.
+
+    >>> import Part
+    >>> v1 = FreeCAD.Vector(0,0,0)
+    >>> v2 = FreeCAD.Vector(0,2,0)
+    >>> v3 = FreeCAD.Vector(2,2,0)
+    >>> v4 = FreeCAD.Vector(3,3,0)
+    >>> wire = Part.makePolygon([v1,v2,v3,v4])
+    >>> o = FreeCAD.ActiveDocument.addObject("Path::FeatureShape","myPath2")
+    >>> o.Shape = wire
+    >>> FreeCAD.ActiveDocument.recompute()
+
+### Python features
+
+Both Path::Feature and Path::FeatureShape features have a python version, respectively named Path::FeaturePython and Path::FeatureShapePython.
+
 ### Importing and exporting GCode
 
 Path information is stored into Path objects using a subset of gcode described in the "Visualizing Path in FreeCAD"section above. This subset can be imported or exported "as is", or converted to/from a particular version of GCode suited for your machine.
