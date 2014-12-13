@@ -186,7 +186,7 @@ The Tool object contains the definitions of a CNC tool. The Tooltable object con
 
 ### The Path Compound feature
 
-The aim of this feature is to gather one or more toolpaths and associate it (them) with a tooltable. The Compound feature also behaves like a standard FreeCAD group, so you can add or remove objects to/from it directly from the tree view. However, that way you cannot control the order.
+The aim of this feature is to gather one or more toolpaths and associate it (them) with a tooltable. The Compound feature also behaves like a standard FreeCAD group, so you can add or remove objects to/from it directly from the tree view. You can also reorder items by double-clicking the Compound object in the Tree view, and reorder its elements in the Task view that opens.
 
     >>> import Path
     >>> p1 = Path.Path("G1X1")
