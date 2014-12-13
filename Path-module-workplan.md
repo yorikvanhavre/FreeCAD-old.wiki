@@ -133,11 +133,15 @@ A view provider for that path object, that can represent the path in the FreeCAD
 
 Some operations can probably not (or hardly) be represented in 3D (coolant ops, etc). I propose to concentrate on the basic ones (straight move, rapid move, arc, etc), and just leave space for extension later.
 
-### Part compound feature [Done, some features missing]
-
-* TODO: Implement a task dialog to allow reordering
+### Path compound feature [Done]
 
 A CNC job (or path compound) FreeCAD document feature, derived from the path feature above, that allows to store an ordered series of other path features. I thought first of a group, but groups don't allow to change the order of their children, which is important here. The aim of this object is to be exported as gcode. The resulting  path of that object would be the simple addition of the paths of its children.
+
+### Path shape feature [Done, some features missing]
+
+* TODO : Handle arcs
+
+A Path feature that also has a Shape property. When that property is given a Wire, the path is automatically calculated from it. This allows to easily build a path object using the wide array of FreeCAD's shape-based tools, such as the Sketcher or Draft tools.
 
 ### Gcode exporter [Done, some features missing]
 
