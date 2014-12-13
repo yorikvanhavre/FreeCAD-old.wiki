@@ -218,7 +218,7 @@ This feature is a normal Path object with an additional Shape property. By given
 
 ### Python features
 
-Both Path::Feature and Path::FeatureShape features have a python version, respectively named Path::FeaturePython and Path::FeatureShapePython.
+Both Path::Feature and Path::FeatureShape features have a python version, respectively named Path::FeaturePython and Path::FeatureShapePython, that can be used in python code to create more advanced parametric objects.
 
 ### Importing and exporting GCode
 
