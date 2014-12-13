@@ -19,6 +19,8 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 ![path example](http://yorik.uncreated.net/images/2014/freecad-path.jpg)
 
+Example file: http://www.uncreated.net/cloud/public.php?service=files&t=3fbc9b7a5fd9288925ebbe9cebcb0ae3
+
 ### FreeCAD Path Visualization
 
 A preliminary concept is important to grasp. Most of the implementation below relies heavily on motion commands that have the same names as GCode commands, but aren't meant to be close to a particular controller's implementation. We chose names such as 'G0' to represent 'rapid' move or 'G1' to represent 'feed' move for performance (efficient file saving) and to minimize the work needed to translate to/from other GCode formats. Since the CNC world speaks thousands of GCode dialects, we chose to stick with a very simplified subset of it.
