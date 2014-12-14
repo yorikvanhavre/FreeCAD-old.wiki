@@ -202,7 +202,7 @@ The aim of this feature is to gather one or more toolpaths and associate it (the
     >>> o3.Tooltable
     Tooltable containing 0 tools
 
-### The Part Shape feature
+### The Path Shape feature
 
 This feature is a normal Path object with an additional Shape property. By given that property a Wire shape, its path will be automatically calculated from the shape. Note that in this case the placement is automatically set to the first point of the wire, and the object is therefore not movable anymore. To move it, the shape itself must be moved.
 
