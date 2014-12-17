@@ -154,7 +154,7 @@ The Path feature also holds a Placement property. Changing the value of that pla
 
 ### The Tool and Tooltable objects
 
-The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools.
+The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools. Tooltables are attached as a property to Path Compound features, and can also be edited via the GUI, by right-clicking a compound in the tree view, and clicking the "Edit tooltable" button in the task views that opens.
 
     >>> import Path
     >>> t1=Path.Tool()
