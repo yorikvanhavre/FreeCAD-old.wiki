@@ -277,3 +277,5 @@ Pre- and post-processing scripts are very simple python scripts, that must conta
 
 Pre- and post-processors work exactly the same way. They just do the contrary: The pre scripts convert from specific GCode to FreeCAD's "agnostic" GCode, while post scripts convert from FreeCAD's "agnostic" GCode to machine-specific GCode.
 
+Preprocessors also have a feature that postprocessors don't have: they can return a list of string, instead of a single string. In that case, a Path compound feature, containing one separate path feature for each string in the list, will be created, instead of a single path.
+
