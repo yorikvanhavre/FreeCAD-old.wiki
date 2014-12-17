@@ -27,11 +27,14 @@ A preliminary concept is important to grasp. Most of the implementation below re
 
 This has the following strict implications:
 
-* Only commands starting with G or M are taken into account
+* Only commands starting with G or M are taken into account, the rest is considered a parameter
 * No repeated parameters after a G command are allowed (for example, G1 X1 Y1 X2 Y2 will not work)
 * Parameters after a G or M command are always sorted by alphabetic order. This means for example that G1 X1 Y1 F300 will be stored as G1 F300 X1 Y1
-* Subroutines are not supported
+* Subroutines (O commands) are not supported
 * Both G1 and G01 forms are supported
+* You can omit X, Y or Z parameters (last ones will be reused)
+* I, J , K coordinates are relative (Arc's R parameter is not supported)
+* X, Y , Z, A, B, C are absolute by default, but changing with G90/G91is supported
 
 All translations to/from dialects to FreeCAD GCode are done through pre and post scripts. That means that if you want to work with a machine that uses a specific LinuxCNC, Fanuc, Mitusubishi, or HAAS controller etc, you will have to use (or write if inexistant) a post processor for that particular control (see the "Importing and exporting GCode" section below).
 
