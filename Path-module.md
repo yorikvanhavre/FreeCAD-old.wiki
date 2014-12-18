@@ -225,9 +225,11 @@ Both Path::Feature and Path::FeatureShape features have a python version, respec
 
 ### Importing and exporting GCode
 
+GCode files can be directly imported and exported via the GUI, by using the "open", "insert" or "export" menu items. After the file name is acquired, a dialog pops up to ask which processing script must be used. It can also be done from python:
+
 Path information is stored into Path objects using a subset of gcode described in the "Visualizing Path in FreeCAD"section above. This subset can be imported or exported "as is", or converted to/from a particular version of GCode suited for your machine.
 
-If you have a very simple and standard GCode program, that complies to the rules described in the "FreeCAD Path Visualization" section above, for example the boomerang from http://www.cnccookbook.com/GWESampleFiles.html (shown on the screenshot above), it can be imported directly into a Path object, without translation:
+If you have a very simple and standard GCode program, that complies to the rules described in the "FreeCAD Path Visualization" section above, for example the boomerang from http://www.cnccookbook.com/GWESampleFiles.html (shown on the screenshot above), it can be imported directly into a Path object, without translation (this is equivalent to using the "None" option of the GUI dialog):
 
     import Path
     f = open("/path/to/boomerangv4.ncc")
@@ -236,9 +238,13 @@ If you have a very simple and standard GCode program, that complies to the rules
     o = App.ActiveDocument.addObject("Path::Feature","boomerang")
     o.Path = p
 
-In the same manner, oyu can obtain the path information as "agnostic" gcode:
+In the same manner, you can obtain the path information as "agnostic" gcode, and store it manually in a file:
 
-    print o.Path.toGCode()
+    text = o.Path.toGCode()
+    print text
+    myfile = open("/path/to/newfile.ngc")
+    myfile.write(text)
+    myfile.close()
 
 If you need a different output, though, you will need to convert this agnostic GCode into a format suited for your machine. That is the job of post-processing scripts.
 
@@ -270,8 +276,9 @@ Pre- and post-processing scripts are very simple python scripts, that must conta
         lines = inputstring.split("\n")
         for line in lines:
             output += line
-            # we must insert the "end of line character again"
+            # we must insert the "end of line" character again, the split removed it
             output += "\n"
+        # another comment
         output += "(End of program)"
         return output
 
