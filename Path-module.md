@@ -276,7 +276,8 @@ Pre- and post-processing scripts are very simple python scripts, that must conta
         lines = inputstring.split("\n")
         for line in lines:
             output += line
-            # we must insert the "end of line" character again, the split removed it
+            # we must insert the "end of line" character again
+            # because the split removed it
             output += "\n"
         # another comment
         output += "(End of program)"
