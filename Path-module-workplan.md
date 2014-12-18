@@ -140,15 +140,11 @@ A CNC job (or path compound) FreeCAD document feature, derived from the path fea
 
 A Path feature that also has a Shape property. When that property is given a Wire, the path is automatically calculated from it. This allows to easily build a path object using the wide array of FreeCAD's shape-based tools, such as the Sketcher or Draft tools.
 
-### Gcode exporter [Done, some features missing]
-
-* TODO: Add a GUI version
+### Gcode exporter [Done]
 
 A gcode exporter, that would simply take a given list of path features, and translate their operations to gcode. The very simple translation from Path operations to gcode could avoid passing by the Heeks post scripts, but we might try to fit them in somehow.
 
-### Gcode importer [Done, some features missing]
-
-* TODO: Add a GUI version
+### Gcode importer [Done]
 
 A gcode importer, that creates a path feature and fills it with the gcode data. The importer will also handle the opening of files containing gcode.
 
