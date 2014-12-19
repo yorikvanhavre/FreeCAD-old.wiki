@@ -130,7 +130,9 @@ A view provider for that path object, that can represent the path in the FreeCAD
 
 Some operations can probably not (or hardly) be represented in 3D (coolant ops, etc). I propose to concentrate on the basic ones (straight move, rapid move, arc, etc), and just leave space for extension later.
 
-### Path compound feature [Done]
+### Path compound feature [Done, some features missing]
+
+* TODO: Show the number of tools in the tooltable in the task view
 
 A CNC job (or path compound) FreeCAD document feature, derived from the path feature above, that allows to store an ordered series of other path features. I thought first of a group, but groups don't allow to change the order of their children, which is important here. The aim of this object is to be exported as gcode. The resulting  path of that object would be the simple addition of the paths of its children.
 
@@ -152,7 +154,7 @@ A gcode importer, that creates a path feature and fills it with the gcode data. 
 
 Additional python-based path features, based on the path feature. These objects will be fully programmed in python, and will be able to define any kind of path operation on any given type of geometry. I'm thinking of creating these basic types:
 
-* Profile: creates a profile contour from a face, with an offset given from the tool
+* Profile: creates a profile contour from a face, with an offset given from the tool [Done]
 * Pocket: creates a series of pocketing profiles (using something similar to DraftGeomUtils pocket2d() or libArea)
 * Drilling: Creates a drilling operation
 * Dressup: Creates a modification of another path, such as add a holding tag
@@ -160,7 +162,7 @@ Additional python-based path features, based on the path feature. These objects 
 
 These would be the basic types, and would also be useful as examples to encourage the community to create more types. They would be made easy to modify and extend (same structure as the Arch workbench, one file for each, that contains the feature, and the FreeCAD command to create them
 
-### Path workbench
+### Path workbench [Done]
 
 A Path workbench, that contains commands to create all the features above, and to import and export gcode.
 
