@@ -21,6 +21,12 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
 
 Example file: http://www.uncreated.net/cloud/public.php?service=files&t=3fbc9b7a5fd9288925ebbe9cebcb0ae3
 
+### GUI Tools
+
+* **Profile** : Creates a profile path around a selected face or wire
+* **From Shape** : Creates a Path from a selected Wire shape
+* **Compound** : Creates a Path compound from selected paths
+
 ### FreeCAD Path Visualization
 
 A preliminary concept is important to grasp. Most of the implementation below relies heavily on motion commands that have the same names as GCode commands, but aren't meant to be close to a particular controller's implementation. We chose names such as 'G0' to represent 'rapid' move or 'G1' to represent 'feed' move for performance (efficient file saving) and to minimize the work needed to translate to/from other GCode formats. Since the CNC world speaks thousands of GCode dialects, we chose to stick with a very simplified subset of it.
@@ -158,6 +164,8 @@ The Path feature also holds a Placement property. Changing the value of that pla
 ### The Tool and Tooltable objects
 
 The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools. Tooltables are attached as a property to Path Compound features, and can also be edited via the GUI, by right-clicking a compound in the tree view, and clicking the "Edit tooltable" button in the task views that opens.
+
+From taht dialog, tooltables can be imported from FreeCAD's .xml and HeeksCad's .tooltable formats, and exported to FreeCAD's .xml format.
 
     >>> import Path
     >>> t1=Path.Tool()
