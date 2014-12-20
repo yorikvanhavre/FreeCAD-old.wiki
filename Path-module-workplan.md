@@ -130,9 +130,7 @@ A view provider for that path object, that can represent the path in the FreeCAD
 
 Some operations can probably not (or hardly) be represented in 3D (coolant ops, etc). I propose to concentrate on the basic ones (straight move, rapid move, arc, etc), and just leave space for extension later.
 
-### Path compound feature [Done, some features missing]
-
-* TODO: Show the number of tools in the tooltable in the task view
+### Path compound feature [Done]
 
 A CNC job (or path compound) FreeCAD document feature, derived from the path feature above, that allows to store an ordered series of other path features. I thought first of a group, but groups don't allow to change the order of their children, which is important here. The aim of this object is to be exported as gcode. The resulting  path of that object would be the simple addition of the paths of its children.
 
