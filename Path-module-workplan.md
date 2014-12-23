@@ -154,7 +154,7 @@ Additional python-based path features, based on the path feature. These objects 
 
 * Profile: creates a profile contour from a face, with an offset given from the tool [Done]
 * Pocket: creates a series of pocketing profiles (using something similar to DraftGeomUtils pocket2d() or libArea) [Done]
-* Drilling: Creates a drilling operation
+* Drilling: Creates a drilling operation [Done]
 * Dressup: Creates a modification of another path, such as add a holding tag
 * Hop: Creates a rapid move from one point to another, raising the tool of a given distance
 
