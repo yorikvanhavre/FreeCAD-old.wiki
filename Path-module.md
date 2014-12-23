@@ -25,6 +25,7 @@ Example file: http://www.uncreated.net/cloud/public.php?service=files&t=3fbc9b7a
 
 * **Profile** : Creates a profile path around a selected face or wire
 * **Pocket** : Creates a pocket path from a selected face or closed loop of edges
+* **Drilling** : Creates a drilling operation
 * **From Shape** : Creates a Path from a selected Wire shape
 * **Compound** : Creates a Path compound from selected paths
 
