@@ -34,7 +34,7 @@ An area can be cleared in many different ways.  The specific patterns and requir
 
 ### Drilling
 
-Drilling is a relatively simple operation but has some unexpected options the user will expect to set.
+Drilling is a relatively simple operation but has some options the user will expect to set.
 
 Like other operations, the user will want expect to set: 
 * The safe-height for traveling between drilling location.
