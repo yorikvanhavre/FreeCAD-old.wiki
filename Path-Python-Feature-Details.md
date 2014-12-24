@@ -36,17 +36,17 @@ An area can be cleared in many different ways.  The specific patterns and requir
 
 Drilling is a relatively simple operation but has some unexpected options the user will expect to set.
 
-Like other operations, the user will want expect to set 
-The safe-height for traveling between drilling location.
-The spindle speed and direction.
-The vertical feed rate.
-The tool to use.
+Like other operations, the user will want expect to set: 
+* The safe-height for traveling between drilling location.
+* The spindle speed and direction.
+* The vertical feed rate.
+* The tool to use.
 
-Specific to drilling, the user will want to indicate
-The start depth of the drilling feed move.
-The final depth of the drilling operation.
-The 'peck depth'  This is similar to a step-down.  It is the distance to feed the drill before retracting to clear chips from the hole.
-The retract height.
-The dwell time.  This is the time to dwell at the end of each feed cycle before retracting.
-A boolean value to indicate whether coolant should be turned on.
-A boolean value to indicate whether to retract at feed speed or rapid speed.
+Specific to drilling, the user will want to indicate:
+* The start depth of the drilling feed move.
+* The final depth of the drilling operation.
+* The 'peck depth'  This is similar to a step-down.  It is the distance to feed the drill before retracting to clear chips from the hole.
+* The retract height.
+* The dwell time.  This is the time to dwell at the end of each feed cycle before retracting.
+* A boolean value to indicate whether coolant should be turned on.
+* A boolean value to indicate whether to retract at feed speed or rapid speed.
