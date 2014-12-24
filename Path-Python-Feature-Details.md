@@ -1,4 +1,7 @@
-## Basic Operations
+# Basic Operations
+
+## Common Options
+
 
 ### Path Profile
 A profile follows the boundaries of solid or a feature on a solid (eg a hole).  The cutter moves to depth and then follows the edge at the radius of the cutter.  
