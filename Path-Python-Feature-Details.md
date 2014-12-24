@@ -21,15 +21,22 @@ Finishing Pass.  Often a user will prefer to have numerous step-downs to rough-c
 
 ### Path Pocket
 
-Unlike a profile, a pocket uses the boundaries of a part feature to indicate the area to be cleared.  
-Just like a profile, the cutter may need to 'step down' a small amount on each pass until reaching the final depth.
+Unlike a profile, a pocket uses the boundaries of a part feature to indicate the area to be cleared.
+  
+Just like a profile, the user will expect to set certain option to control details of the operation:
+* The cutter may need to 'step down' a small amount on each pass until reaching the final depth.
+* spindle speed & direction
+* vertical and horizontal feed rates
+* climb/conventional milling mode.
 
-Also like a profile, spindle speed, direction, vertical and horizontal feed rates, and climb/conventional milling must be indicated.
-
+Specific to pocketing:
 An area can be cleared in many different ways.  The specific patterns and required properties is an area where extensive future development can be expected. 
 ![](http://i.imgur.com/YLB2Tda.png)
 ![](http://i.imgur.com/T6bwPLi.png)
 ![](http://i.imgur.com/Tie0YBa.png)
+
+Unless the pocket is being cleared in very soft material, the user will not want 100% of the cutter to be clearing material.  Like 'step-down' the user will want to specify 'Step-over'.  The can be expressed as either an absolute value or as a percentage of the cutter diameter.
+
 
 
 ### Drilling
