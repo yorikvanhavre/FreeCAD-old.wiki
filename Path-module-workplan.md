@@ -155,7 +155,7 @@ Additional python-based path features, based on the path feature. These objects 
 * Profile: creates a profile contour from a face, with an offset given from the tool [Done]
 * Pocket: creates a series of pocketing profiles (using something similar to DraftGeomUtils pocket2d() or libArea) [Done]
 * Drilling: Creates a drilling operation [Done]
-* Dressup: Creates a modification of another path, such as add a holding tag
+* Dressup: Creates a modification of another path, such as add a holding tag [Done]
 * Hop: Creates a rapid move from one point to another, raising the tool of a given distance
 
 These would be the basic types, and would also be useful as examples to encourage the community to create more types. They would be made easy to modify and extend (same structure as the Arch workbench, one file for each, that contains the feature, and the FreeCAD command to create them
