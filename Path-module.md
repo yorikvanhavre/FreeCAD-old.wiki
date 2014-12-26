@@ -29,6 +29,7 @@ Example file: http://www.uncreated.net/cloud/public.php?service=files&t=3fbc9b7a
 * **From Shape** : Creates a Path from a selected Wire shape
 * **Compound** : Creates a Path compound that is a combination of one or more selected paths
 * **Project** : Creates a Path project which is a compound with several additional project-wide properties
+* **Dressup** : Modifies another path by inserting new commands at a certain position
 
 ### FreeCAD Path Visualization
 
