@@ -27,7 +27,8 @@ Example file: http://www.uncreated.net/cloud/public.php?service=files&t=3fbc9b7a
 * **Pocket** : Creates a pocket path from a selected face or closed loop of edges
 * **Drilling** : Creates a drilling operation
 * **From Shape** : Creates a Path from a selected Wire shape
-* **Compound** : Creates a Path compound from selected paths
+* **Compound** : Creates a Path compound that is a combination of one or more selected paths
+* **Project** : Creates a Path project which is a compound with several additional project-wide properties
 
 ### FreeCAD Path Visualization
 
