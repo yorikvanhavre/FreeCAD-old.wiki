@@ -134,9 +134,7 @@ Some operations can probably not (or hardly) be represented in 3D (coolant ops, 
 
 A CNC job (or path compound) FreeCAD document feature, derived from the path feature above, that allows to store an ordered series of other path features. I thought first of a group, but groups don't allow to change the order of their children, which is important here. The aim of this object is to be exported as gcode. The resulting  path of that object would be the simple addition of the paths of its children.
 
-### Path shape feature [Done, some features missing]
-
-* TODO : Handle arcs
+### Path shape feature [Done]
 
 A Path feature that also has a Shape property. When that property is given a Wire, the path is automatically calculated from it. This allows to easily build a path object using the wide array of FreeCAD's shape-based tools, such as the Sketcher or Draft tools.
 
@@ -148,7 +146,7 @@ A gcode exporter, that would simply take a given list of path features, and tran
 
 A gcode importer, that creates a path feature and fills it with the gcode data. The importer will also handle the opening of files containing gcode.
 
-### Path python feature
+### Path python feature [Done]
 
 Additional python-based path features, based on the path feature. These objects will be fully programmed in python, and will be able to define any kind of path operation on any given type of geometry. I'm thinking of creating these basic types:
 
@@ -156,7 +154,7 @@ Additional python-based path features, based on the path feature. These objects 
 * Pocket: creates a series of pocketing profiles (using something similar to DraftGeomUtils pocket2d() or libArea) [Done]
 * Drilling: Creates a drilling operation [Done]
 * Dressup: Creates a modification of another path, such as add a holding tag [Done]
-* Hop: Creates a rapid move from one point to another, raising the tool of a given distance
+* Hop: Creates a rapid move from one point to another, raising the tool of a given distance [Done]
 
 These would be the basic types, and would also be useful as examples to encourage the community to create more types. They would be made easy to modify and extend (same structure as the Arch workbench, one file for each, that contains the feature, and the FreeCAD command to create them
 
