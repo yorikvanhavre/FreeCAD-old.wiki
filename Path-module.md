@@ -2,6 +2,14 @@
 
 This is a temporary place for the documentation of the path module. See also the [[Path module workplan]]
 
+### Introduction
+
+The Path workbench offers tools to import, create, manipulate and export [machine toolpaths](http://en.wikipedia.org/wiki/G-code) in FreeCAD. With it, the user is able to import, visualize and modify existing gcode programs, generate toolpaths from 3D shapes, and export these toolpaths to gcode.
+
+In its current state, though, the Path workbench is still in pretty early stages of development, and will not offer you the very advanced functionality found in some commercial alternatives. However, its broad python scripting interface makes it easy to modify or develop more powerful tools, and is therefore at the moment more directed to users with some knowledge of python scripting than to end users.
+
+Below you will find a description of the available GUI tools, and a more in-depth description of the python scripting API.
+
 ### Compiling
 
 Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/tree/path-module
@@ -11,7 +19,7 @@ Just compile the path-module branch at https://github.com/yorikvanhavre/FreeCAD/
     >>> import Path
     >>> c1 = Path.Command("g1x1")
     >>> c2 = Path.Command("g1y4")
-    >>> c3 = Path.Command("g1 x2 y2")
+    >>> c3 = Path.Command("g1 x2 y2") # spaces end newlines are not considered
     >>> p = Path.Path([c1,c2,c3])
     >>> o = App.ActiveDocument.addObject("Path::Feature","mypath")
     >>> o.Path = p
