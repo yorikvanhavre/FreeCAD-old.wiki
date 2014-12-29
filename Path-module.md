@@ -175,7 +175,7 @@ The Path feature also holds a Placement property. Changing the value of that pla
 
 ### The Tool and Tooltable objects
 
-The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools. Tooltables are attached as a property to Path Compound features, and can also be edited via the GUI, by right-clicking a compound in the tree view, and clicking the "Edit tooltable" button in the task views that opens.
+The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools. Tooltables are attached as a property to Path Project features, and can also be edited via the GUI, by right-clicking a project in the tree view, and clicking the "Edit tooltable" button in the task views that opens.
 
 From taht dialog, tooltables can be imported from FreeCAD's .xml and HeeksCad's .tooltable formats, and exported to FreeCAD's .xml format.
 
