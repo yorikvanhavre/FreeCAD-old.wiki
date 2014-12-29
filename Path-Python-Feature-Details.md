@@ -60,3 +60,26 @@ Specific to drilling, the user will want to indicate:
 * The dwell time.  This is the time to dwell at the end of each feed cycle before retracting.
 * A boolean value to indicate whether coolant should be turned on.
 * A boolean value to indicate whether to retract at feed speed or rapid speed.
+
+
+## Future enhancement ideas.
+
+### Project properties
+
+If a part has material data associated with it, it should be possible to pre-populate a machining operation with reasonable feed/speed data. No single algorithm will generate correct values in all cases, but reasonable defaults are better than nothing and also better than re-using the last values entered by the user. See issue #8
+
+### Array of parts
+
+User describes the geometry and work operations for a single part but wants to cut multiple copies from the same piece of stock.  The system can help the user by selecting the number of copies in X and Y direction.
+
+### Automatic nesting
+
+When cutting multiple parts or multiple copies of the same part, the system should help the user by nesting parts for optimum use of raw material.
+
+**Note** This is really a hard and complex matter, and I don't think we can solve it without finding a library able to calculate such nesting.
+
+### Interface and interaction with machine control software
+
+Actual control of the CNC machine is and always will be out of scope.  Some interaction with the control software is, however, possible with existing interfaces if applications are on the same machine or network accessible.  A button in the GUI that opens LinuxCNC and passes the generated gcode is one example.  Automatic synchronization of tool table data is another.
+
+**Note** This might be trickier and in any case can probably only be done by someone who has access to such a controller...
