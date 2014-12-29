@@ -177,14 +177,3 @@ Rendered part.  What will the finished part really look like?  This is just an i
 Simulated tool.  If a tool has a complex geometry, especially a tool designed to 'undercut' material, it can be useful to overlay the tool on the part to visualize the interaction.  Also useful for catching stupid errors like incorrect scale values or misplaced decimals.
 
 Animated cutting.  A visualization of the cutting process.  Useful but not necessary.  Eyecandy.
-
-
-### Out of scope and future enhancement ideas.
-
-Feeds & Speeds suggestions:  If a part has material data associated with it, it should be possible to pre-populate a machining operation with reasonable feed/speed data. No single algorithm will generate correct values in all cases, but reasonable defaults are better than nothing and also better than re-using the last values entered by the user.
-
-Array of parts:  User describes the geometry and work operations for a single part but wants to cut multiple copies from the same piece of stock.  The system can help the user by selecting the number of copies in X and Y direction.
-
-Automatic nesting:  When cutting multiple parts or multiple copies of the same part, the system should help the user by nesting parts for optimum use of raw material.
-
-Interface and interaction with machine control software:  Actual control of the CNC machine is and always will be out of scope.  Some interaction with the control software is, however, possible with existing interfaces if applications are on the same machine or network accessible.  A button in the GUI that opens LinuxCNC and passes the generated gcode is one example.  Automatic synchronization of tool table data is another.
