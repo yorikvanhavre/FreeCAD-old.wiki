@@ -6,7 +6,7 @@ In the FreeCAD Path module, path data is stored, inside Path objects as well as 
 
     G1 X30 (The command name is G1, the only argument is X=30)
 
-    G20 (The command name is G20, there are no arguments)
+    G90 (The command name is G90, there are no arguments)
 * For the numeric part of a G or M command, both "G1" or "G01" forms are supported.
 * Only commands starting with G or M are supported at the moment.
 * Only millimeters are accepted at the moment. G20/G21 are not considered.
