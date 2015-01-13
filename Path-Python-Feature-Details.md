@@ -68,11 +68,12 @@ Fixtures are material holding systems on a machine.  The fixture location is hig
 Fixture Offsets create a local coordinate system related to the fixture.  When specified within a CAM program, 0,0,0 for the fixture offset becomes 0,0,0 for the part and all moves are relative to that.
 
 The desire to use offsets like this is universal but not all machine controllers handle offsets natively.  A couple machine controller examples:
-    LinuxCNC:  preceding a block of commands with a fixture offset command like "G55" will cause all the following commands to be interepreted within the G55 coordinate system.
 
-    ShopBot:   Does not have the idea of fixtures.  Instead, a user can write a subroutine program that loads, jogs the machine to a set of predetermined coordinates and then "touches off" to that position, then continues with the main program.  This is only possible because the opensbp format allows one program to open another program.
+* LinuxCNC:  preceding a block of commands with a fixture offset command like "G55" will cause all the following commands to be interepreted within the G55 coordinate system.
 
-    GRBL:  GRBL receives gcode streamed from another computer via a serial line.  Newer versions support fixture offsets like linuxcnc but older versions didn't.  Thus the move commands would have to be calculated for each offsets by the CAM application.
+* ShopBot:   Does not have the idea of fixtures.  Instead, a user can write a subroutine program that loads, jogs the machine to a set of predetermined coordinates and then "touches off" to that position, then continues with the main program.  This is only possible because the opensbp format allows one program to open another program.
+
+* GRBL:  GRBL receives gcode streamed from another computer via a serial line.  Newer versions support fixture offsets like linuxcnc but older versions didn't.  Thus the move commands would have to be calculated for each offsets by the CAM application.
 
 Within the FreeCAD path system, the user should be able to select a path or compound and "attach" to it one or more fixture offsets.  Each fixture offset should have at least the following properties:
 * Label: The user readable name of the vise or fixture.  The can be sent via a commment to the post processor.
