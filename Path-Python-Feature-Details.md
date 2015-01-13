@@ -62,9 +62,40 @@ Specific to drilling, the user will want to indicate:
 * A boolean value to indicate whether to retract at feed speed or rapid speed.
 
 
-## Future enhancement ideas.
+# Fixture Part Offsets
+Fixtures are material holding systems on a machine.  The fixture location is highly accurate within the machine's global coordinate system and highly repeatable so it can be removed and replaced accurately.  
 
-### Project properties
+Fixture Offsets create a local coordinate system related to the fixture.  When specified within a CAM program, 0,0,0 for the fixture offset becomes 0,0,0 for the part and all moves are relative to that.
+
+The desire to use offsets like this is universal but not all machine controllers handle offsets natively.  A couple machine controller examples:
+    LinuxCNC:  preceding a block of commands with a fixture offset command like "G55" will cause all the following commands to be interepreted within the G55 coordinate system.
+
+    ShopBot:   Does not have the idea of fixtures.  Instead, a user can write a subroutine program that loads, jogs the machine to a set of predetermined coordinates and then "touches off" to that position, then continues with the main program.  This is only possible because the opensbp format allows one program to open another program.
+
+    GRBL:  GRBL receives gcode streamed from another computer via a serial line.  Newer versions support fixture offsets like linuxcnc but older versions didn't.  Thus the move commands would have to be calculated for each offsets by the CAM application.
+
+Within the FreeCAD path system, the user should be able to select a path or compound and "attach" to it one or more fixture offsets.  Each fixture offset should have at least the following properties:
+* Label: The user readable name of the vise or fixture.  The can be sent via a commment to the post processor.
+* Name: The command that will be sent to the post processor to activate the fixture offset.  "G54", "G55", etc.
+* Offset vector: The coordinates of the fixture offset origin.  In cases where Path or the post processor is calculating the offsets, this can be used. (Do we want to support this??).  Otherwise, it can be used to visualize the real path in the machine coordinate space.
+
+USE CASE:
+The user has two vises.  In vise A the part is mounted with the part top facing up and operation "1" will be done on it.  In vise B, the part is mounted with part top facing down and operation "2" will be done on it.  The workflow is to load a part blank in both vises, run the complete job.  Switch the parts, run again.  Lather, rinse, repeat.  The project might look like this:
+
+![](http://i.imgur.com/NxTFyPA.png)
+
+USE CASE:
+The user has two vises.  He wants to make two copies of the same part and run the machine longer without human intervention.  Operation 1 will be done on both vises, the tool will be changed, then operation 2 will be done on both vises.  The project might look like this:
+
+![](http://i.imgur.com/k81koGz.png)
+
+
+
+
+
+# Future enhancement ideas.
+
+## Project properties
 
 If a part has material data associated with it, it should be possible to pre-populate a machining operation with reasonable feed/speed data. No single algorithm will generate correct values in all cases, but reasonable defaults are better than nothing and also better than re-using the last values entered by the user. [Issue #8](../issues/8)
 
