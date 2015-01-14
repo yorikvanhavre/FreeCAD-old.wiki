@@ -177,3 +177,6 @@ Rendered part.  What will the finished part really look like?  This is just an i
 Simulated tool.  If a tool has a complex geometry, especially a tool designed to 'undercut' material, it can be useful to overlay the tool on the part to visualize the interaction.  Also useful for catching stupid errors like incorrect scale values or misplaced decimals.
 
 Animated cutting.  A visualization of the cutting process.  Useful but not necessary.  Eyecandy.
+
+# Additional Reference
+http://www.mmsonline.com/articles/what39s-wrong-with-postprocessors
