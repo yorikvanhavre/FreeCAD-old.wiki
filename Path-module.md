@@ -284,7 +284,7 @@ In the same manner, you can output a path object to GCode, using a post_processo
 
 ### Writing processing scripts
 
-Pre- and post-processing scripts are very simple python scripts, that must contain at least one function called parse(), that receives a string as argument, and must return another string. They are placed into the Mod/Path/PathScripts folder, and you can give them any name you like. By convention, and to be picked by the GUI dialog, pre-processing scripts names must start with "pre_", post-processing scripts with "post_" (make sure to use the underscore, not the hyphen, otherwise python cannot import it). This is an example of a very, very simple processor. More complex examples are found in the Mod/Path/PathScripts folder:
+Pre- and post-processing scripts are very simple python scripts, that must contain at least one function called parse(), that receives a string as argument, and must return another string. They are placed into either the Mod/Path/PathScripts folder or the user's Macro directory.  You can give them any name you like but by convention, and to be picked by the GUI dialog, pre-processing scripts names must end with "_pre", post-processing scripts with "_post" (make sure to use the underscore, not the hyphen, otherwise python cannot import it). This is an example of a very, very simple processor. More complex examples are found in the Mod/Path/PathScripts folder:
 
     def parse(inputstring):
         "this function will parse an input gcode string"
