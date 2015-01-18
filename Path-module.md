@@ -175,9 +175,9 @@ The Path feature also holds a Placement property. Changing the value of that pla
 
 ### The Tool and Tooltable objects
 
-The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools. Tooltables are attached as a property to Path Project features, and can also be edited via the GUI, by right-clicking a project in the tree view, and clicking the "Edit tooltable" button in the task views that opens.
+The Tool object contains the definitions of a CNC tool. The Tooltable object contains an ordered list of tools. Tooltables are attached as a property to Path Project features, and can also be edited via the GUI, by double-clicking a project in the tree view, and clicking the "Edit tooltable" button in the task views that opens.
 
-From taht dialog, tooltables can be imported from FreeCAD's .xml and HeeksCad's .tooltable formats, and exported to FreeCAD's .xml format.
+From that dialog, tooltables can be imported from FreeCAD's .xml and HeeksCad's .tooltable formats, and exported to FreeCAD's .xml format.
 
     >>> import Path
     >>> t1=Path.Tool()
@@ -275,11 +275,11 @@ If you have a gcode file written for a particular machine, which doesn't comply 
 If you know the name of the pre-processing script to use, you can import your file using it, from the python console like this:
 
     import Path
-    Path.read("/path/to/myfile.ncc","DocumentName","pre_example")
+    Path.read("/path/to/myfile.ncc","DocumentName","example_pre")
 
 In the same manner, you can output a path object to GCode, using a post_processor script like this:
 
-    Path.write(myObjectName,"/path/to/outputFile.ncc","post_example")
+    Path.write(myObjectName,"/path/to/outputFile.ncc","example_post")
 
 ### Writing processing scripts
 
