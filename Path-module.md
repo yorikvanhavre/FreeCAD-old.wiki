@@ -286,10 +286,11 @@ In the same manner, you can output a path object to GCode, using a post_processo
 
 Pre- and post-processing scripts behave like other common FreeCAD imports/exporters. When choosing a pre/post processing script from the dialog, the import/export process will be redirected to the specified given script.  Preprocessing scripts must contain at least the following methods open(filename) and insert(filename,docname).  Postprocessing scripts need to implement export(objectslist,filename).
 
-Scripts are placed into either the Mod/Path/PathScripts folder or the user's macro path directory.  You can give them any name you like but by convention, and to be picked by the GUI dialog, pre-processing scripts names must end with "_pre", post-processing scripts with "_post" (make sure to use the underscore, not the hyphen, otherwise python cannot import it). This is an example of a very, very simple processor. More complex examples are found in the Mod/Path/PathScripts folder:
+Scripts are placed into either the Mod/Path/PathScripts folder or the user's macro path directory.  You can give them any name you like but by convention, and to be picked by the GUI dialog, pre-processing scripts names must end with "_pre", post-processing scripts with "_post" (make sure to use the underscore, not the hyphen, otherwise python cannot import it). This is an example of a very, very simple preprocessor. More complex examples are found in the Mod/Path/PathScripts folder:
 
-    def parse(inputstring):
-        "this function will parse an input gcode string"
+    def open(filename):
+        gfile = __builtins__.open(filename)
+        inputstring = gfile.read()
         # the whole gcode program will come in as one string,
         # for example: "G0 X1 Y1\nG1 X2 Y2"
         output = ""
@@ -304,6 +305,10 @@ Scripts are placed into either the Mod/Path/PathScripts folder or the user's mac
             output += "\n"
         # another comment
         output += "(End of program)"
-        return output
+        import Path
+        p = Path.Path(output)
+        myPath = FreeCAD.ActiveDocument.addObject("Path::Feature","ImportedPath")
+        myPath.Path = p
+        FreeCAD.ActiveDocument.recompute()
 
 Pre- and post-processors work exactly the same way. They just do the contrary: The pre scripts convert from specific GCode to FreeCAD's "agnostic" GCode, while post scripts convert from FreeCAD's "agnostic" GCode to machine-specific GCode.
