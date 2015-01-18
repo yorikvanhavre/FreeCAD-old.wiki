@@ -284,7 +284,9 @@ In the same manner, you can output a path object to GCode, using a post_processo
 
 ### Writing processing scripts
 
-Pre- and post-processing scripts are very simple python scripts, that must contain at least one function called parse(), that receives a string as argument, and must return another string. They are placed into either the Mod/Path/PathScripts folder or the user's Macro directory.  You can give them any name you like but by convention, and to be picked by the GUI dialog, pre-processing scripts names must end with "_pre", post-processing scripts with "_post" (make sure to use the underscore, not the hyphen, otherwise python cannot import it). This is an example of a very, very simple processor. More complex examples are found in the Mod/Path/PathScripts folder:
+Pre- and post-processing scripts behave like other common FreeCAD imports/exporters. When choosing a pre/post processing script from the dialog, the import/export process will be redirected to the specified given script.  Preprocessing scripts must contain at least the following methods open(filename) and insert(filename,docname).  Postprocessing scripts need to implement export(objectslist,filename).
+
+Scripts are placed into either the Mod/Path/PathScripts folder or the user's macro path directory.  You can give them any name you like but by convention, and to be picked by the GUI dialog, pre-processing scripts names must end with "_pre", post-processing scripts with "_post" (make sure to use the underscore, not the hyphen, otherwise python cannot import it). This is an example of a very, very simple processor. More complex examples are found in the Mod/Path/PathScripts folder:
 
     def parse(inputstring):
         "this function will parse an input gcode string"
@@ -305,6 +307,3 @@ Pre- and post-processing scripts are very simple python scripts, that must conta
         return output
 
 Pre- and post-processors work exactly the same way. They just do the contrary: The pre scripts convert from specific GCode to FreeCAD's "agnostic" GCode, while post scripts convert from FreeCAD's "agnostic" GCode to machine-specific GCode.
-
-Preprocessors also have a feature that postprocessors don't have: they can return a list of string, instead of a single string. In that case, a Path compound feature, containing one separate path feature for each string in the list, will be created, instead of a single path.
-
