@@ -274,12 +274,13 @@ If you have a gcode file written for a particular machine, which doesn't comply 
 
 If you know the name of the pre-processing script to use, you can import your file using it, from the python console like this:
 
-    import Path
-    Path.read("/path/to/myfile.ncc","DocumentName","example_pre")
+    import example_pre
+    example_pre.insert("/path/to/myfile.ncc","DocumentName")
 
 In the same manner, you can output a path object to GCode, using a post_processor script like this:
 
-    Path.write(myObjectName,"/path/to/outputFile.ncc","example_post")
+    import example_post
+    example_post.export (myObjectName,"/path/to/outputFile.ncc")
 
 ### Writing processing scripts
 
