@@ -92,7 +92,18 @@ The user has two vises.  He wants to make two copies of the same part and run th
 
 
 
+#User Preferences
+Most users will only have access to one or two machines but will be setting up many different projects for them.  Getting correct path data for the machine is critical but the proper properties appear in many places of the path module and workflow.   Storing and reusing user preferences correctly will reduce work to create a new project and avoid costly errors.
 
+##General preferences
+These are specific preferences about how FreeCAD behaves regardless of which machine the user is intending a project for.
+
+![](http://i.imgur.com/n23CFyG.png)
+
+##Work Centers
+Here a user would set up the specific machines he will be working with.  I used the word 'work center' instead of 'machine' since each entry might represent a semi-permanent configuration of the same machine.  For example, a mill with a specific configuration of vises.
+
+![](http://i.imgur.com/HrcFGvL.png)
 
 # Future enhancement ideas.
 
