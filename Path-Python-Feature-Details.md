@@ -103,7 +103,11 @@ These are specific preferences about how FreeCAD behaves regardless of which mac
 ##Work Centers
 Here a user would set up the specific machines he will be working with.  I used the word 'work center' instead of 'machine' since each entry might represent a semi-permanent configuration of the same machine.  For example, a mill with a specific configuration of vises.
 
+
+
 ![](http://i.imgur.com/HrcFGvL.png)
+
+[QT Mock Dialogs](https://dl.dropboxusercontent.com/u/9245675/pathprefs.ui)
 
 # Future enhancement ideas.
 
