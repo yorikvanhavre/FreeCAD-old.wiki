@@ -220,10 +220,24 @@ The aim of this feature is to gather one or more toolpaths and associate it (the
     >>> p2 = Path.Path("G1Y1")
     >>> o2 = App.ActiveDocument.addObject("Path::Feature","path2")
     >>> o2.Path=p2
-    >>> o3 = App.ActiveDocument.addObject("Path::FeatureCompound","project")
+    >>> o3 = App.ActiveDocument.addObject("Path::FeatureCompound","compound")
     >>> o3.Group=[o1,o2]
-    >>> o3.Tooltable
+
+### The Path Project feature
+
+The Path project is an extended kind of Compound, that has a couple of additional machine-related properties such as a tooltable. It is made mainly to be the main object type you'll want to export to gcode once your whole path setup is ready. The Project object is now coded in python, so its creation mechanism is a bit different:
+
+    >>> from DraftScripts import PathProject
+    >>> o4 = App.ActiveDocument.addObject("Path::FeatureCompoundPython","project")
+    >>> PathProject.ObjectProject(o4)
+    >>> o4.Group = [o3]
+    >>> o4.Tooltable
     Tooltable containing 0 tools
+
+The Path module also features a tooltable editor:
+
+    >>> from PathScripts import TooltableEditor
+    >>> TooltableEditor.edit(o4)
 
 ### The Path Shape feature
 
