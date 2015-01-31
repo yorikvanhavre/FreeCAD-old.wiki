@@ -229,7 +229,7 @@ The Path project is an extended kind of Compound, that has a couple of additiona
 
     >>> from PathScripts import PathProject
     >>> o4 = App.ActiveDocument.addObject("Path::FeatureCompoundPython","project")
-    >>> PathProject.ObjectProject(o4)
+    >>> PathProject.ObjectPathProject(o4)
     >>> o4.Group = [o3]
     >>> o4.Tooltable
     Tooltable containing 0 tools
