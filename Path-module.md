@@ -227,7 +227,7 @@ The aim of this feature is to gather one or more toolpaths and associate it (the
 
 The Path project is an extended kind of Compound, that has a couple of additional machine-related properties such as a tooltable. It is made mainly to be the main object type you'll want to export to gcode once your whole path setup is ready. The Project object is now coded in python, so its creation mechanism is a bit different:
 
-    >>> from DraftScripts import PathProject
+    >>> from PathScripts import PathProject
     >>> o4 = App.ActiveDocument.addObject("Path::FeatureCompoundPython","project")
     >>> PathProject.ObjectProject(o4)
     >>> o4.Group = [o3]
