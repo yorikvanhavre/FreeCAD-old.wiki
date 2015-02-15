@@ -25,6 +25,7 @@ In the FreeCAD Path module, path data is stored, inside Path objects as well as 
 |G1             |normal move             |X,Y,Z,A,B,C                         |
 |G2             |clockwise arc           |X,Y,Z,A,B,C,I,J,K                   |
 |G3             |counterclockwise arc    |X,Y,Z,A,B,C,I,J,K                   |
+|G81, G82, G83  |drill                   |X,Y,Z,R,Q                           |
 |G90            |absolute coordinates    |                                    |
 |G91            |relative coordinates    |                                    |
 |(Message)      |comment                 |                                    |
