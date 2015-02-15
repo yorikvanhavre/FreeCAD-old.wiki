@@ -61,6 +61,39 @@ Specific to drilling, the user will want to indicate:
 * A boolean value to indicate whether coolant should be turned on.
 * A boolean value to indicate whether to retract at feed speed or rapid speed.
 
+#### Path representation:
+
+G81 (simple drill):
+
+    G81 X2 Y3 Z1 R5
+
+is the same as:
+
+    G0 X2 Y2
+    G0 Z5
+    G1 Z1
+    G0 Z5
+
+G83 (chip-breaking)
+
+    G83 X2 Y2 Z-1 R10 Q2
+
+is the same as:
+
+    G0 X2 Y2
+    G0 Z10
+    G1 Z8
+    G0 Z10
+    G1 Z6
+    G0 Z10
+    G1 Z4
+    G0 Z10
+    G1 Z2
+    G0 Z10
+    G1 Z0
+    G0 Z10
+    G1 Z-1
+    G0 Z10
 
 # Fixture Part Offsets
 Fixtures are material holding systems on a machine.  The fixture location is highly accurate within the machine's global coordinate system and highly repeatable so it can be removed and replaced accurately.  
