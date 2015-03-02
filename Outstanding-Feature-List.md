@@ -17,6 +17,10 @@ The big ideas about how path works, is customized, and is extended should be pre
 5) Complete support for units.  What's missing?
 
 6) consolidate project object with stock object.  A project is created by selecting one or more things in the canvas and tree.  The project object is created in the tree and a visual representation is added to the canvas.  The visual initially corresponds to the bounding box but can be resized and placed independently.  The visual can be toggled off.  Operations added to the project can query the project object to get the stock object properties and set default depth properties.
+
+7) Visualization of 4+ axis tool paths.  Visualization of toolpaths that involve the rotation of the tool.
+https://github.com/yorikvanhavre/FreeCAD/issues/7
+
    
 # Operations
 
@@ -29,6 +33,8 @@ The big ideas about how path works, is customized, and is extended should be pre
 4) integration of libarea profile with holding tags
 
 5) lathe turning operations **OUT**
+
+6) Improve drilling.  Allow ordering of drill locations.
  
 # Post Processing
 
