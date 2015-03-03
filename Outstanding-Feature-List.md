@@ -10,9 +10,10 @@ The big ideas about how path works, is customized, and is extended should be pre
 
 2) Transform function added to PostUtils so it can be used by any post to apply transforms to paths.
 
-3) Unit conversion should be added to PostUtils so it can be used by an post.  
-
-4) Move unit formatting to PostUtils so it can be used by any post to format units to user prefs.
+3) Unit Handling 
+   a) conversion should be added to PostUtils so it can be used by an post.  
+   b) Move unit formatting to PostUtils so it can be used by any post to format units to user prefs.
+   c) make tool table editor unit aware.
 
 5) Complete support for units.  What's missing?
 
